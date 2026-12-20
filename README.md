@@ -32,7 +32,8 @@ Amounts are stored in the currency they were paid in, and reported in rupees.
   the other way round (₹ per ₫1) on each converted expense.
 - **Every expense stores the rate it was created with.** Changing the default never rewrites
   past records; it only applies to new ones. A single expense can carry its own rate.
-- The header total switches between ₹ and ₫ without touching the stored data.
+- Everything is reported in rupees. Each expense still shows the dong amount it was
+  actually paid in, on its row and in its conversion block.
 
 ## Files
 

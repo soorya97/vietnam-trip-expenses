@@ -19,7 +19,7 @@ function catChip(c, extra) {
 }
 function pct(a, b) { return b ? a / b * 100 : 0; }
 function go(h) { location.hash = h; }
-function money(n, dp) { return S.fmtDisp(n, dp); }
+function money(n, dp) { return S.fmtINR(n, dp); }   /* everything reports in rupees */
 
 var toastT;
 function toast(msg) {
@@ -44,8 +44,7 @@ function txRow(e, opts) {
   var c = S.cat(e.cat);
   var sub = opts.showDate ? S.dMed(e.date) + ' · ' + c.label : c.label;
   if (opts.sub) sub = opts.sub;
-  var orig = e.currency === 'VND' && S.settings.display === 'INR' ? S.fmtOrig(e)
-           : e.currency === 'INR' && S.settings.display === 'VND' ? S.fmtOrig(e) : '';
+  var orig = e.currency === 'VND' ? S.fmtOrig(e) : '';   /* keep the dong amount visible */
   return '<button class="tx" data-go="#/e/' + esc(e.id) + '">' + catChip(c)
     + '<span class="tx-t"><b>' + esc(e.description) + '</b><small>' + esc(sub) + '</small></span>'
     + '<span class="tx-a"><b class="num">' + money(S.inr(e)) + '</b>'
@@ -109,10 +108,7 @@ function vOverview() {
   /* hero */
   h += '<section class="card hero">'
     + '<div class="lbl">Total trip spending</div>'
-    + '<div class="big num">' + money(tot) + '<span class="cur-sw">'
-      + '<button data-cur="INR"' + (S.settings.display === 'INR' ? ' class="on"' : '') + '>₹</button>'
-      + '<button data-cur="VND"' + (S.settings.display === 'VND' ? ' class="on"' : '') + '>₫</button>'
-    + '</span></div>';
+    + '<div class="big num">' + money(tot) + '</div>';
 
   h += '<div class="herogrid">'
     + '<div><small>Daily average</small><b class="num">' + money(m.perDay) + '</b><em>' + m.tripDays + ' trip days</em></div>'
@@ -322,9 +318,8 @@ function vSettings() {
     + '<p class="note">That is ₹' + (1 / S.settings.rate).toFixed(6) + ' per ₫1. '
     + 'Each expense stores the rate it was entered with, so changing this never rewrites past records — '
     + 'it only applies to new ones.</p>'
-    + '<div style="margin-top:13px">' + fld('Show amounts in',
-        '<select class="in" id="setDisp">' + opt('INR', 'Rupees (₹)', S.settings.display)
-        + opt('VND', 'Dong (₫)', S.settings.display) + '</select>') + '</div>'
+    + '<p class="note" style="margin-top:10px">Totals are always reported in rupees. '
+    + 'Each expense also shows the dong amount it was actually paid in.</p>'
     + '</section>';
 
   h += '<section class="card card-p"><div class="sec-h"><h3>Trip</h3></div><dl>'
@@ -643,9 +638,6 @@ function wire(page) {
 
   if (page === 'settings') {
     bindNum('setRate', function (v) { if (S.setSetting('rate', v)) { toast('Rate saved'); render(); } });
-    var ds = document.getElementById('setDisp');
-    if (ds) ds.addEventListener('change', function () { S.setSetting('display', ds.value); render(); });
-
     [].forEach.call(document.querySelectorAll('[data-export]'), function (b) {
       b.addEventListener('click', function () {
         var k = b.dataset.export;
@@ -736,9 +728,6 @@ document.addEventListener('click', function (ev) {
 
   var nav = ev.target.closest('[data-nav]');
   if (nav) { go('#/' + nav.dataset.nav); return; }
-
-  var cur = ev.target.closest('[data-cur]');
-  if (cur) { S.setSetting('display', cur.dataset.cur); render(); return; }
 
   var ch = ev.target.closest('[data-cat]');
   if (ch) { F.cat = ch.dataset.cat; render(); return; }

@@ -26,10 +26,7 @@ function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return 
 /* ---------- settings ---------- */
 var settings = (function () {
   var s = read(K_SET, null) || {};
-  return {
-    rate: s.rate > 0 ? s.rate : T.rate,
-    display: s.display === 'VND' ? 'VND' : 'INR'
-  };
+  return { rate: s.rate > 0 ? s.rate : T.rate };
 })();
 function saveSettings() { write(K_SET, settings); }
 
@@ -78,17 +75,12 @@ loadAll();
 /* ---------- currency ---------- */
 function inr(e) { return e.currency === 'VND' ? e.amount / (e.rate || settings.rate) : e.amount; }
 function vnd(e) { return e.currency === 'VND' ? e.amount : e.amount * (e.rate || settings.rate); }
-function display(e) { return settings.display === 'VND' ? vnd(e) : inr(e); }
 
 function fmtINR(n, dp) {
   return T.cur + num(n).toLocaleString('en-IN',
     { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 });
 }
 function fmtVND(n) { return T.localSym + Math.round(num(n)).toLocaleString('en-US'); }
-/* amount in the currency the user is viewing in */
-function fmtDisp(nInr, dp) {
-  return settings.display === 'VND' ? fmtVND(nInr * settings.rate) : fmtINR(nInr, dp);
-}
 function fmtOrig(e) { return e.currency === 'VND' ? fmtVND(e.amount) : fmtINR(e.amount, 2); }
 
 /* ---------- dates ---------- */
@@ -216,7 +208,6 @@ function remove(id) {
 }
 function setSetting(k, v) {
   if (k === 'rate') { v = num(v); if (!(v > 0)) return false; settings.rate = v; }
-  else if (k === 'display') { settings.display = v === 'VND' ? 'VND' : 'INR'; }
   else return false;
   saveSettings();
   return true;
@@ -304,8 +295,8 @@ return {
   all: all, get: get, sorted: sorted, groupByDate: groupByDate,
   totalINR: totalINR, byCategory: byCategory, byDate: byDate, biggest: biggest,
   rankOf: rankOf, metrics: metrics,
-  inr: inr, vnd: vnd, display: display,
-  fmtINR: fmtINR, fmtVND: fmtVND, fmtDisp: fmtDisp, fmtOrig: fmtOrig,
+  inr: inr, vnd: vnd,
+  fmtINR: fmtINR, fmtVND: fmtVND, fmtOrig: fmtOrig,
   D: D, dLong: dLong, dMed: dMed, dShort: dShort, daysBetween: daysBetween,
   create: create, update: update, remove: remove, setSetting: setSetting,
   reseed: reseed, clearAll: clearAll,
