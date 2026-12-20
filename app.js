@@ -81,6 +81,21 @@ function donutSVG(segs) {
   return h + '</svg>';
 }
 
+/* Bookings paid before the trip are shown on the first trip day rather than as
+   their own November bars. The expenses keep their real dates everywhere else;
+   the day page for the trip start folds them in too, so the figures reconcile. */
+function foldPreTrip(days) {
+  var preINR = 0, preN = 0, out = [];
+  days.forEach(function (g) {
+    if (g.date < T.start) { preINR += g.inr; preN += g.n; }
+    else out.push({ date: g.date, inr: g.inr, n: g.n });
+  });
+  if (!preN) return out;
+  if (out.length && out[0].date === T.start) { out[0].inr += preINR; out[0].n += preN; }
+  else out.unshift({ date: T.start, inr: preINR, n: preN });
+  return out;
+}
+
 function trendChart(days, clickable) {
   if (!days.length) return '';
   var max = days.reduce(function (a, b) { return Math.max(a, b.inr); }, 0) || 1;
@@ -117,7 +132,7 @@ function vOverview() {
 
   /* daily */
   h += '<section class="card card-p"><div class="sec-h"><h3>Daily spending</h3></div>'
-    + trendChart(m.days, true) + '</section>';
+    + trendChart(foldPreTrip(m.days), true) + '</section>';
 
   return h + '</div>';
 }
@@ -196,11 +211,14 @@ function vAnalytics() {
     + '<div class="mid"><b class="num">' + money(tot) + '</b><small>' + m.count + ' transactions</small></div></div>'
     + catBars(m.cats, tot) + '</section>';
 
+  var shown = foldPreTrip(m.days);
+  var shownPeak = shown.reduce(function (a, b) { return !a || b.inr > a.inr ? b : a; }, null);
   h += '<section class="card card-p"><div class="sec-h"><h3>Daily spending</h3></div>'
-    + trendChart(m.days, true)
+    + trendChart(shown, true)
     + '<p class="note" style="margin-top:14px">'
-    + (m.peakDay ? '<b>' + S.dMed(m.peakDay.date) + '</b> was the heaviest day at ' + S.fmtINR(m.peakDay.inr)
-        + '. ' : '') + 'Average ' + S.fmtINR(m.perDay) + ' a day across ' + m.tripDays + ' trip days.</p>'
+    + (shownPeak ? '<b>' + S.dMed(shownPeak.date) + '</b> was the heaviest day at ' + S.fmtINR(shownPeak.inr)
+        + '. ' : '') + 'Average ' + S.fmtINR(m.perDay) + ' a day across ' + m.tripDays + ' trip days. '
+    + 'Bookings paid before the trip are counted on the first day.</p>'
     + '</section>';
 
   /* trend direction: first half vs second half of active days */
@@ -419,7 +437,11 @@ function vCategory(k) {
 
 /* ---------- 7. Day detail ---------- */
 function vDay(date) {
-  var list = S.all().filter(function (e) { return e.date === date; });
+  var isFirst = date === T.start;
+  var list = S.all().filter(function (e) {
+    return e.date === date || (isFirst && e.date < T.start);
+  });
+  var pre = isFirst ? list.filter(function (e) { return e.date < T.start; }) : [];
   if (!list.length) return backTo('#/overview', 'Overview') + '<div class="empty"><b>Nothing spent on this day</b></div>';
   var tot = S.totalINR(list), m = S.metrics();
   var cats = S.byCategory(list);
@@ -444,9 +466,19 @@ function vDay(date) {
     + catBars(cats, tot) + '</section>';
 
   h += '<section class="card card-p"><div class="sec-h"><h3>Transactions</h3></div><div class="txs">'
-    + list.map(function (e) { return txRow(e); }).join('') + '</div></section>';
+    + list.map(function (e) { return txRow(e, { showDate: pre.length > 0 }); }).join('') + '</div>'
+    + (pre.length ? '<p class="note" style="margin-top:13px">Includes ' + S.fmtINR(S.totalINR(pre))
+        + ' of bookings paid before the trip \u2014 ' + pre.length
+        + (pre.length === 1 ? ' bill' : ' bills') + ' dated ' + preRange(pre) + '.</p>' : '')
+    + '</section>';
 
   return h + '</div>';
+}
+
+function preRange(pre) {
+  var ds = pre.map(function (e) { return e.date; }).sort();
+  var a = S.dMed(ds[0]), b = S.dMed(ds[ds.length - 1]);
+  return a === b ? a : a + ' to ' + b;
 }
 
 /* ---------- 8. Edit form ---------- */

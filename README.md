@@ -11,6 +11,11 @@ records, and every figure is clickable.
 | | |
 |---|---|
 | **Overview** | Deliberately spare: total spend, daily average, transaction count, and the daily bar chart. Tap a bar for that day's breakdown. The detail lives in the other three tabs. |
+
+On the trip-wide daily chart, bookings paid before the trip (the visas and the insurance, dated
+13–15 Nov) are counted on the first trip day rather than shown as their own November bars.
+The day page for 4 Dec folds them in too, so chart and page agree, and each row still shows
+its real date. Category charts keep the actual dates.
 | **Transactions** | Full ledger grouped by day, with search, category chips and four sort orders (sort sits inside the search field). |
 | **Analytics** | Category donut and ranking, daily trend, spending patterns per day, currency split, biggest expenses. |
 | **Settings** | Exchange rate, trip facts, CSV export, reload the trip data. |
