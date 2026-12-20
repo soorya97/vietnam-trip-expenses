@@ -115,7 +115,7 @@ window.TRIP = {
 
     // ---- Dec 6 ----
     { id:"d06-01", t:"Juice",                         vnd:50000,     date:"2026-12-06", cat:"food" },
-    { id:"d06-02", t:"Gun shooting",                  vnd:4239,      date:"2026-12-06", cat:"activity" },
+    { id:"d06-02", t:"Gun shooting",                  amt:4239,      date:"2026-12-06", cat:"activity" },
     { id:"d06-03", t:"Tips",                          vnd:20000,     date:"2026-12-06", cat:"misc" },
     { id:"d06-04", t:"Ice cream",                     vnd:20000,     date:"2026-12-06", cat:"food" },
     { id:"d06-05", t:"Chocolate",                     vnd:120000,    date:"2026-12-06", cat:"shopping" },
