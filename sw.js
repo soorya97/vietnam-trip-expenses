@@ -1,12 +1,15 @@
-/* tiny offline cache — bump VER to invalidate */
-var VER = 'vietnam-trip-v6';
-var FILES = ['./', './index.html', './app.js?v=6', './data.js?v=6', './icon.svg', './manifest.json?v=6'];
+/* Offline shell. Bump VER (and the ?v= in index.html) on each deploy. */
+var VER = 'vietnam-trip-v7';
+var FILES = ['./', './index.html', './styles.css?v=7', './data.js?v=7', './store.js?v=7',
+             './app.js?v=7', './icon.svg', './manifest.json?v=7'];
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(VER).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(VER).then(function (c) { return c.addAll(FILES); })
+    .then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return k !== VER; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(ks.filter(function (k) { return k !== VER; })
+      .map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (e) {
@@ -16,6 +19,8 @@ self.addEventListener('fetch', function (e) {
       var copy = r.clone();
       caches.open(VER).then(function (c) { c.put(e.request, copy); });
       return r;
-    }).catch(function () { return caches.match(e.request).then(function (m) { return m || caches.match('./index.html'); }); })
+    }).catch(function () {
+      return caches.match(e.request).then(function (m) { return m || caches.match('./index.html'); });
+    })
   );
 });

@@ -4,213 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vietnam Trip</title>
-<meta name="theme-color" content="#0b0d12">
-<meta name="description" content="Minimal mobile-first expense tracker for a trip.">
-<link rel="manifest" href="manifest.json?v=6">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Expense tracker for our Vietnam trip — spending, categories, daily trends and per-expense insights.">
+<link rel="manifest" href="manifest.json?v=7">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  color-scheme:dark;
-  --bg:#0b0d12; --card:#14171f; --ink:#eef0f6; --mut:#8b93a6; --line:#222632; --soft:#1c202b;
-  --pri:#3ccf83; --exp:#ff6b72; --warn:#f0b03a;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  padding-bottom:calc(104px + env(safe-area-inset-bottom))}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-a{color:var(--pri);text-decoration:none}
-.muted{color:var(--mut)} .small{font-size:13px}
-.num{font-variant-numeric:tabular-nums}
-[hidden]{display:none!important}
-.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-
-/* ---- header ---- */
-.hero{padding:calc(18px + env(safe-area-inset-top)) 16px 2px}
-.hero-in{max-width:1000px;margin:auto}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand b{display:block;font-size:17px;font-weight:700;letter-spacing:-.2px}
-.brand small{color:var(--mut);font-size:13px}
-.pill{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;
-  padding:7px 13px;font-size:13px;font-weight:500;display:inline-flex;gap:7px;align-items:center}
-.pill .ico{width:16px;height:16px}
-.bal{margin:20px 0 0}
-.bal small{display:block;color:var(--mut);font-size:13px;font-weight:500}
-.bal strong{font-size:40px;font-weight:700;letter-spacing:-1.4px}
-.io{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
-.io .tag{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500;background:var(--soft);color:var(--mut)}
-.io .tag b{color:var(--ink);font-weight:600}
-
-/* ---- back ---- */
-.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--mut);
-  font-size:13px;font-weight:500;padding:0;margin-bottom:12px}
-.back .ico{width:16px;height:16px}
-
-main{max-width:1000px;margin:18px auto 0;padding:0 14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
-.card h4{margin:0 0 14px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;
-  align-items:center;gap:10px}
-.cols{display:grid;gap:14px}.cols>.card{margin:0}
-@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}.cols .wide{grid-column:1/-1}}
-
-.btn{border:0;background:var(--ink);color:var(--card);font-weight:600;padding:11px 18px;border-radius:12px}
-.btn.ghost{background:var(--soft);color:var(--ink)}
-.btn.bad{background:none;color:var(--exp)}
-.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}
-
-.bub{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
-.bub.s{width:32px;height:32px}.bub.s .ico{width:17px;height:17px}
-.bub.l{width:52px;height:52px;border-radius:16px}.bub.l .ico{width:26px;height:26px}
-
-/* ---- rows ---- */
-.tx{display:flex;align-items:center;gap:12px;border:0;background:none;width:100%;text-align:left;
-  color:inherit;padding:11px 8px;border-radius:12px}
-.tx:hover{background:var(--soft)}
-.t{flex:1;min-width:0}
-.t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.t small{color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.a{text-align:right;font-weight:600;white-space:nowrap}
-.a small{display:block;color:var(--mut);font-weight:400;font-size:12px}
-.dh{display:flex;justify-content:space-between;padding:16px 8px 4px;font-size:11px;font-weight:600;
-  color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
-.li{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line)}
-.li:first-of-type{border-top:0}
-
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;
-  font-size:13px;font-weight:500;color:var(--mut)}
-.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.in{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:11px 14px;outline:0}
-.in:focus{border-color:var(--pri)}
-label.fl{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:0 0 6px}
-.fg{margin-bottom:12px}
-.empty{text-align:center;padding:34px 12px;color:var(--mut)}
-.empty b{color:var(--ink);display:block;margin-bottom:4px}
-
-/* ---- metrics ---- */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stats.three{grid-template-columns:repeat(3,1fr)}
-.stats div{background:var(--soft);border-radius:14px;padding:12px}
-.stats small{display:block;color:var(--mut);font-size:11.5px;margin-bottom:3px}
-.stats b{font-size:16px;font-weight:700;letter-spacing:-.3px}
-.stats b em{font-style:normal;font-size:12px;color:var(--mut);font-weight:500}
-
-/* ---- bars ---- */
-.bars{display:flex;flex-direction:column;gap:12px}
-.bars .b{display:block}
-.bars .bh{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
-.bars .bh b{font-weight:600}
-.trk{height:7px;border-radius:99px;background:var(--soft);overflow:hidden}
-.trk i{display:block;height:100%;border-radius:99px}
-.bars button{border:0;background:none;color:inherit;text-align:left;width:100%;padding:0}
-
-.strip{display:flex;gap:12px;overflow-x:auto;margin:0 -4px 2px;padding:2px 4px 10px;scrollbar-width:none}
-.strip::-webkit-scrollbar{display:none}
-.sb{flex:none;width:78px;border:0;background:none;text-align:center;padding:0;color:var(--ink)}
-.sb .r{display:block;position:relative;width:60px;height:60px;margin:0 auto 7px}
-.sb .r>svg:first-child{display:block;width:100%;height:100%;transform:rotate(-90deg)}
-.sb .r span{position:absolute;inset:0;display:grid;place-items:center}
-.sb .r .ico{width:20px;height:20px}
-.sb b{display:block;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sb small{font-size:11px;color:var(--mut)}
-
-.dwrap{position:relative;width:min(210px,62vw);margin:4px auto 16px}
-.dwrap svg{width:100%;display:block;transform:rotate(-90deg)}
-.dmid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.dmid b{font-size:20px;font-weight:700}.dmid small{color:var(--mut);font-size:12px}
-
-.trend{display:flex;align-items:flex-end;gap:3px;height:120px}
-.trend i{flex:1;background:var(--pri);border-radius:4px 4px 1px 1px;min-height:3px;opacity:.85}
-.trend i.z{background:var(--line);opacity:1}
-.tl{display:flex;gap:3px;margin-top:7px;font-size:10px;color:var(--mut)}
-.tl span{flex:1;text-align:center;overflow:hidden}
-
-/* ---- detail ---- */
-.dtop{text-align:center;padding:4px 0 2px}
-.dtop .bub{margin:0 auto 14px}
-.dtop h2{margin:0;font-size:21px;font-weight:700;letter-spacing:-.4px}
-.dtop p{margin:4px 0 0;color:var(--mut);font-size:13.5px}
-.dtop .amt{font-size:38px;font-weight:700;letter-spacing:-1.4px;margin:16px 0 2px}
-.kv{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
-.kv:first-of-type{border-top:0}
-.kv span{color:var(--mut)}.kv b{font-weight:600;text-align:right;word-break:break-word}
-.leg{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
-.leg:first-of-type{border-top:0}
-.leg .code{font-weight:700;font-size:15px;letter-spacing:.3px}
-.leg .mid{flex:1;text-align:center;color:var(--mut);font-size:12px}
-.leg .mid i{display:block;height:1px;background:var(--line);margin:7px 0;position:relative}
-.badge{display:inline-block;background:var(--soft);color:var(--mut);border-radius:8px;padding:3px 8px;
-  font-size:11.5px;font-weight:600;letter-spacing:.3px}
-
-/* ---- nav ---- */
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
-  width:min(420px,calc(100% - 24px));background:color-mix(in srgb,var(--card) 92%,transparent);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);
-  border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;justify-content:space-around;
-  align-items:center;padding:6px;z-index:20}
-nav button{border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;
-  gap:2px;font-size:11px;font-weight:500;padding:6px 8px;flex:1}
-nav button.on{color:var(--ink);font-weight:600}
-nav button.on .ico{stroke:var(--pri)}
-nav .fab{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--card);
-  margin:-22px 4px 0;padding:0;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.45)}
-nav .fab .ico{width:25px;height:25px;stroke:var(--card)!important;stroke-width:2.2}
-@media(min-width:900px){
-  body{padding-left:96px;padding-bottom:40px}
-  nav{top:0;bottom:0;left:0;transform:none;width:96px;border-radius:0;border:0;border-right:1px solid var(--line);
-    background:var(--card);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
-    flex-direction:column;justify-content:flex-start;gap:6px;padding:24px 8px}
-  nav button{flex:none;width:100%;padding:12px 4px;border-radius:12px}
-  nav button:hover{background:var(--soft)}
-  nav .fab{order:-1;margin:0 0 14px;width:52px;height:52px}
-  .hero{padding-top:30px}
-}
-
-dialog{border:0;border-radius:22px;padding:0;width:calc(100% - 20px);max-width:440px;background:var(--card);
-  color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.5);max-height:92vh}
-dialog::backdrop{background:rgba(0,0,0,.7)}
-.dlg{padding:20px}
-.dlg h3{margin:0 0 16px;font-size:17px;font-weight:600}
-</style>
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="i-plane"><path d="M21.5 2.5 2 10.2l7.6 3.1 3.1 7.6z"/><path d="M9.6 13.3 21.5 2.5"/></g>
-<g id="i-bed"><path d="M3 5v14M3 9h15a3 3 0 0 1 3 3v7M3 16h18M7 9v7"/></g>
-<g id="i-doc"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9zM13 3v6h6M9 14h6M9 17h4"/></g>
-<g id="i-shield"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6zM9.5 12l1.8 1.8 3.4-3.6"/></g>
-<g id="i-car"><path d="M4 16v-4l2-6h12l2 6v4M3 16h18M7.5 12h.01M16.5 12h.01M7 16v2.5M17 16v2.5"/></g>
-<g id="i-food"><path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v6M17 3c-1.5 2-2 4-2 7h4c0-3-.5-5-2-7zM17 13v8"/></g>
-<g id="i-star"><path d="m12 4 2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z"/></g>
-<g id="i-bag"><path d="M4 8h16l-1.2 12.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8zM8.5 11V6.5a3.5 3.5 0 0 1 7 0V11"/></g>
-<g id="i-tag"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9zM8 8h.01"/></g>
-<g id="i-list"><path d="M4 6h16M4 12h16M4 18h11"/></g>
-<g id="i-chart"><path d="M5 19v-9M11 19V5M17 19v-6M3 19h18"/></g>
-<g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
-<g id="i-left"><path d="m14 6-6 6 6 6"/></g>
-<g id="i-pin"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></g>
-<g id="i-clip"><path d="M9 4h6v3H9zM7 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1M8 12h8M8 16h5"/></g>
+  <!-- brand -->
+  <g id="i-star-fill"><path d="M12 2.5 14.7 9.3 22 9.8 16.4 14.5 18.2 21.6 12 17.6 5.8 21.6 7.6 14.5 2 9.8 9.3 9.3Z"/></g>
+  <!-- categories -->
+  <g id="i-plane"><path d="M21.5 2.5 2 10.2l7.6 3.1 3.1 7.6z"/><path d="M9.6 13.3 21.5 2.5"/></g>
+  <g id="i-bed"><path d="M3 5v14M3 9h15a3 3 0 0 1 3 3v7M3 16h18M7 9v7"/></g>
+  <g id="i-food"><path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v6M17 3c-1.5 2-2 4-2 7h4c0-3-.5-5-2-7zM17 13v8"/></g>
+  <g id="i-car"><path d="M4 16v-4l2-6h12l2 6v4M3 16h18M7.5 12h.01M16.5 12h.01M7 16v2.5M17 16v2.5"/></g>
+  <g id="i-star"><path d="m12 4 2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z"/></g>
+  <g id="i-bag"><path d="M4 8h16l-1.2 12.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8zM8.5 11V6.5a3.5 3.5 0 0 1 7 0V11"/></g>
+  <g id="i-signal"><path d="M3 20h18M6.5 16.5a7.8 7.8 0 0 1 11 0M3 12.5a13.4 13.4 0 0 1 18 0M12 20h.01"/></g>
+  <g id="i-doc"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9zM13 3v6h6M9 14h6M9 17h4"/></g>
+  <g id="i-shield"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6zM9.5 12l1.8 1.8 3.4-3.6"/></g>
+  <g id="i-coin"><circle cx="12" cy="12" r="8.5"/><path d="M14.3 9.2a2.8 2.8 0 1 0 0 5.6M10 12h4"/></g>
+  <g id="i-tag"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9zM8 8h.01"/></g>
+  <!-- ui -->
+  <g id="i-grid"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></g>
+  <g id="i-list"><path d="M4 6h16M4 12h16M4 18h11"/></g>
+  <g id="i-chart"><path d="M5 19v-9M11 19V5M17 19v-6M3 19h18"/></g>
+  <g id="i-cog"><circle cx="12" cy="12" r="3"/><path d="M19.4 14.5a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.3a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-2.8-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H3.3a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.1-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 2.7-1.1V3.3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 2.8 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7h.3a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.5 1.1z"/></g>
+  <g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
+  <g id="i-left"><path d="m14 6-6 6 6 6"/></g>
+  <g id="i-right"><path d="m10 6 6 6-6 6"/></g>
+  <g id="i-search"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></g>
+  <g id="i-x"><path d="M6 6l12 12M18 6 6 18"/></g>
+  <g id="i-edit"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></g>
+  <g id="i-trash"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></g>
+  <g id="i-download"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></g>
+  <g id="i-upload"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M4 20h16"/></g>
+  <g id="i-cal"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g>
+  <g id="i-wallet"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M3 7h18v4M21 11h-4a2 2 0 0 0 0 4h4"/></g>
+  <g id="i-flame"><path d="M12 22c4 0 6-2.6 6-6 0-4.4-4-5.8-3-10-3 .8-5 3.5-5 6.5-1.4-.6-2-2-2-2-1.3 1.5-2 3.4-2 5.5 0 3.4 2 6 6 6z"/></g>
+  <g id="i-trend"><path d="M3 16.5 9 10l4 4 8-8M15 6h6v6"/></g>
+  <g id="i-swap"><path d="M7 4 4 7l3 3M4 7h12a4 4 0 0 1 0 8h-1M17 20l3-3-3-3M20 17H8"/></g>
+  <g id="i-filter"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></g>
+  <g id="i-check"><path d="m5 12.5 4.5 4.5L19 7.5"/></g>
 </defs></svg>
 
-<header class="hero"><div class="hero-in" id="hero"></div></header>
-<main id="view"></main>
+<header class="top">
+  <div class="top-in">
+    <span class="flag" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star-fill"/></svg></span>
+    <span class="brand grow">
+      <b id="brandName">Vietnam Trip</b>
+      <span id="brandSub">Our Vietnam Journey</span>
+    </span>
+    <button class="iconbtn" id="goSettings" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" class="ico"><use href="#i-cog"/></svg>
+    </button>
+  </div>
+</header>
 
-<nav>
-  <button data-go="#/"><svg class="ico" viewBox="0 0 24 24"><use href="#i-list"/></svg>Ledger</button>
-  <button class="fab" id="add" aria-label="Add expense"><svg class="ico" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button>
-  <button data-go="#/insights"><svg class="ico" viewBox="0 0 24 24"><use href="#i-chart"/></svg>Insights</button>
-  <button data-go="#/trip"><svg class="ico" viewBox="0 0 24 24"><use href="#i-pin"/></svg>Trip</button>
+<main><div class="wrap" id="view"></div></main>
+
+<nav class="bot">
+  <div class="bot-in">
+    <button data-nav="overview"><svg viewBox="0 0 24 24" class="ico"><use href="#i-grid"/></svg>Overview</button>
+    <button data-nav="tx"><svg viewBox="0 0 24 24" class="ico"><use href="#i-list"/></svg>Transactions</button>
+    <button data-nav="analytics"><svg viewBox="0 0 24 24" class="ico"><use href="#i-chart"/></svg>Analytics</button>
+    <button data-nav="settings"><svg viewBox="0 0 24 24" class="ico"><use href="#i-cog"/></svg>Settings</button>
+  </div>
 </nav>
 
-<dialog id="dlg"><form method="dialog" class="dlg" id="form"></form></dialog>
-
-<script src="data.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="store.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

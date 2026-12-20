@@ -1,26 +1,36 @@
 /* Seed ledger — Vietnam, Dec 2026. Amounts in INR unless `vnd` is given.
-   Edit freely; the app merges anything you add in the browser on top of this.
+
+   This file is the trip's starting data. On first load the app imports it into
+   local storage as real, editable records; after that local storage is the
+   source of truth (Settings → Reload trip data re-imports from here).
 
    Booking references, contact numbers and street addresses are deliberately
    left out — this file is served publicly. An expense may carry `ref:"..."`
    if you want it shown; keep that copy local. */
 window.TRIP = {
+  id: "vietnam-2026",
   name: "Vietnam Trip",
-  sub: "Dec 4 – 18, 2026",
-  cur: "₹",
-  rate: 283,                         // 1 INR = 283 VND
+  sub: "Our Vietnam Journey",
+  country: "Vietnam",
   start: "2026-12-04",
   end: "2026-12-18",
+  baseCurrency: "INR",
+  localCurrency: "VND",
+  cur: "\u20b9",
+  localSym: "\u20ab",
+  rate: 283,          // default: VND per 1 INR. Editable in Settings.
   cats: {
-    flight:    { label: "Flights",   icon: "plane",  color: "#5b8def" },
-    stay:      { label: "Stays",     icon: "bed",    color: "#3ccf83" },
-    visa:      { label: "Visa",      icon: "doc",    color: "#f0b03a" },
-    insurance: { label: "Insurance", icon: "shield", color: "#9b87f5" },
-    transport: { label: "Transport", icon: "car",    color: "#4bc0c8" },
-    food:      { label: "Food",      icon: "food",   color: "#ff8a5b" },
-    activity:  { label: "Activities",icon: "star",   color: "#ef6ea8" },
-    shopping:  { label: "Shopping",  icon: "bag",    color: "#e0c15c" },
-    misc:      { label: "Other",     icon: "tag",    color: "#8b93a6" }
+    flight:    { label: "Flights",          icon: "plane",  color: "#2563EB" },
+    stay:      { label: "Accommodation",    icon: "bed",    color: "#0891B2" },
+    food:      { label: "Food & Dining",    icon: "food",   color: "#16A34A" },
+    transport: { label: "Local Transport",  icon: "car",    color: "#F59E0B" },
+    activity:  { label: "Activities",       icon: "star",   color: "#8B5CF6" },
+    shopping:  { label: "Shopping",         icon: "bag",    color: "#EC4899" },
+    connect:   { label: "Connectivity",     icon: "signal", color: "#0EA5E9" },
+    visa:      { label: "Visa & Docs",      icon: "doc",    color: "#64748B" },
+    insurance: { label: "Insurance",        icon: "shield", color: "#14B8A6" },
+    tips:      { label: "Tips",             icon: "coin",   color: "#A16207" },
+    misc:      { label: "Miscellaneous",    icon: "tag",    color: "#94A3B8" }
   },
   expenses: [
     // ---- Flights ------------------------------------------------------
@@ -95,7 +105,7 @@ window.TRIP = {
     // ---- Dec 4 ----
     { id:"d04-01", t:"Currency conversion",           amt:1000,      date:"2026-12-04", cat:"misc" },
     { id:"d04-02", t:"Cab to airport",                amt:550,       date:"2026-12-04", cat:"transport" },
-    { id:"d04-03", t:"Jio international roaming",     amt:951,       date:"2026-12-04", cat:"misc" },
+    { id:"d04-03", t:"Jio international roaming",     amt:951,       date:"2026-12-04", cat:"connect" },
     { id:"d04-04", t:"Niloufer cafe",                 amt:740,       date:"2026-12-04", cat:"food" },
     { id:"d04-05", t:"Dinner",                        amt:1058,      date:"2026-12-04", cat:"food" },
 
@@ -103,7 +113,7 @@ window.TRIP = {
     { id:"d05-01", t:"Airport scam",                  vnd:400000,    date:"2026-12-05", cat:"misc" },
     { id:"d05-02", t:"Cab to room from airport",      amt:360,       date:"2026-12-05", cat:"transport" },
     { id:"d05-03", t:"Sugarcane juice",               vnd:24000,     date:"2026-12-05", cat:"food" },
-    { id:"d05-04", t:"SIM cards",                     vnd:360000,    date:"2026-12-05", cat:"misc" },
+    { id:"d05-04", t:"SIM cards",                     vnd:360000,    date:"2026-12-05", cat:"connect" },
     { id:"d05-05", t:"Lunch",                         amt:325,       date:"2026-12-05", cat:"food" },
     { id:"d05-06", t:"Klook activities",              amt:6987,      date:"2026-12-05", cat:"activity" },
     { id:"d05-07", t:"Pineapple",                     vnd:50000,     date:"2026-12-05", cat:"food" },
@@ -116,7 +126,7 @@ window.TRIP = {
     // ---- Dec 6 ----
     { id:"d06-01", t:"Juice",                         vnd:50000,     date:"2026-12-06", cat:"food" },
     { id:"d06-02", t:"Gun shooting",                  amt:4239,      date:"2026-12-06", cat:"activity" },
-    { id:"d06-03", t:"Tips",                          vnd:20000,     date:"2026-12-06", cat:"misc" },
+    { id:"d06-03", t:"Tips",                          vnd:20000,     date:"2026-12-06", cat:"tips" },
     { id:"d06-04", t:"Ice cream",                     vnd:20000,     date:"2026-12-06", cat:"food" },
     { id:"d06-05", t:"Chocolate",                     vnd:120000,    date:"2026-12-06", cat:"shopping" },
     { id:"d06-06", t:"Grab pass",                     vnd:25000,     date:"2026-12-06", cat:"transport" },
@@ -193,14 +203,14 @@ window.TRIP = {
     { id:"d14-01", t:"Hat",                           vnd:60000,     date:"2026-12-14", cat:"shopping" },
     { id:"d14-02", t:"Lunch",                         vnd:485000,    date:"2026-12-14", cat:"food" },
     { id:"d14-03", t:"Boat ride",                     vnd:600000,    date:"2026-12-14", cat:"activity" },
-    { id:"d14-04", t:"Tips",                          vnd:10000,     date:"2026-12-14", cat:"misc" },
+    { id:"d14-04", t:"Tips",                          vnd:10000,     date:"2026-12-14", cat:"tips" },
     { id:"d14-05", t:"Dinner",                        vnd:255000,    date:"2026-12-14", cat:"food" },
     { id:"d14-06", t:"Water",                         vnd:40000,     date:"2026-12-14", cat:"food" },
     { id:"d14-07", t:"Glue stick",                    vnd:15000,     date:"2026-12-14", cat:"misc" },
 
     // ---- Dec 15 ----
     { id:"d15-01", t:"Electric bikes",                vnd:400000,    date:"2026-12-15", cat:"transport" },
-    { id:"d15-02", t:"Tips",                          vnd:100000,    date:"2026-12-15", cat:"misc" },
+    { id:"d15-02", t:"Tips",                          vnd:100000,    date:"2026-12-15", cat:"tips" },
     { id:"d15-03", t:"Lunch",                         vnd:370000,    date:"2026-12-15", cat:"food" },
     { id:"d15-04", t:"Mango smoothie",                vnd:80000,     date:"2026-12-15", cat:"food" },
     { id:"d15-05", t:"Dinner",                        vnd:504000,    date:"2026-12-15", cat:"food" },
