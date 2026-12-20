@@ -1,11 +1,17 @@
-/* Trip Ledger — minimal expense tracker. No build step, no framework. */
+/* Vietnam Trip — minimal expense tracker. No build step, no framework. */
 (function () {
 'use strict';
 
-var T = window.TRIP, KEY = 'trip-ledger:v1';
+var T = window.TRIP, KEY = 'vietnam-trip:v1', OLDKEY = 'trip-ledger:v1';
 
 /* ---------- storage ---------- */
-function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+function load() {
+  try {
+    var v = localStorage.getItem(KEY);
+    if (v == null) v = localStorage.getItem(OLDKEY);   // carried over from the old name
+    return JSON.parse(v) || [];
+  } catch (e) { return []; }
+}
 function save(x) { try { localStorage.setItem(KEY, JSON.stringify(x)); } catch (e) {} }
 var extra = load();
 function all() { return T.expenses.concat(extra); }

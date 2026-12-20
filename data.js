@@ -5,7 +5,7 @@
    left out — this file is served publicly. An expense may carry `ref:"..."`
    if you want it shown; keep that copy local. */
 window.TRIP = {
-  name: "Vietnam",
+  name: "Vietnam Trip",
   sub: "Dec 4 – 18, 2026",
   cur: "₹",
   rate: 283,                         // 1 INR = 283 VND

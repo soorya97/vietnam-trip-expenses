@@ -1,4 +1,4 @@
-# Trip Ledger
+# Vietnam Trip
 
 A minimal, mobile-first expense tracker for a trip. Static site — no build step, no framework,
 no backend. The list stays plain; tap anything to open a data-rich detail page.

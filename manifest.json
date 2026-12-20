@@ -1,6 +1,6 @@
 {
-  "name": "Trip Ledger",
-  "short_name": "Ledger",
+  "name": "Vietnam Trip",
+  "short_name": "Vietnam",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
