@@ -157,18 +157,17 @@ function vietnamMap() {
 
   var pins = stops.map(function (s) {
     return '<g class="vm-pin">'
-      + '<circle cx="' + s.x + '" cy="' + s.y + '" r="9" class="vm-halo"/>'
-      + '<circle cx="' + s.x + '" cy="' + s.y + '" r="4.2" class="vm-dot"/>'
+      + '<circle cx="' + s.x + '" cy="' + s.y + '" r="6" class="vm-halo"/>'
+      + '<circle cx="' + s.x + '" cy="' + s.y + '" r="3.1" class="vm-dot"/>'
       + '<text x="' + s.lx + '" y="' + s.ly + '" text-anchor="' + s.anchor + '">'
       + esc(s.short) + '</text></g>';
   }).join('');
 
-  return '<figure class="vmap">'
-    + '<img src="' + esc(m.img) + '" width="' + m.w + '" height="' + m.h + '"'
-    + ' alt="Relief map of Vietnam" decoding="async">'
-    + '<svg viewBox="0 0 ' + m.w + ' ' + m.h + '" aria-hidden="true">'
+  return '<div class="vmap"><svg viewBox="0 0 ' + m.w + ' ' + m.h + '" role="img"'
+    + ' aria-label="Map of Vietnam with the places visited marked">'
+    + '<path d="' + m.outline + '" class="vm-land"/>'
     + '<polyline points="' + route + '" class="vm-route"/>' + side + pins
-    + '</svg></figure>';
+    + '</svg></div>';
 }
 
 function vItinerary() {

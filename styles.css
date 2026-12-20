@@ -103,17 +103,16 @@ main{padding-top:16px}
 .tx-a small{display:block;color:var(--mut);font-size:12px;white-space:nowrap}
 
 /* ---------- itinerary map ---------- */
-.vmap{position:relative;max-width:330px;margin:4px auto 2px;line-height:0}
-.vmap img{width:100%;height:auto;display:block;border-radius:var(--r-sm)}
-.vmap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.vm-route{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
-  opacity:.85;filter:drop-shadow(0 0 1.5px rgba(23,32,51,.55))}
-.vm-side{stroke:#fff;stroke-width:1.8;stroke-dasharray:5 4;stroke-linecap:round;opacity:.8;
-  filter:drop-shadow(0 0 1.5px rgba(23,32,51,.55))}
-.vm-halo{fill:#fff;opacity:.3}
-.vm-dot{fill:var(--flag);stroke:#fff;stroke-width:1.8}
-.vm-pin text{font-size:12px;font-weight:700;fill:#fff;letter-spacing:.01em;
-  paint-order:stroke;stroke:rgba(23,32,51,.75);stroke-width:3.4px;stroke-linejoin:round}
+.vmap{max-width:300px;margin:6px auto 2px}
+.vmap svg{width:100%;display:block;overflow:visible}
+.vm-land{fill:#E8EFFB;stroke:#C3D4F0;stroke-width:1.1;stroke-linejoin:round}
+.vm-route{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;
+  stroke-linejoin:round;opacity:.55}
+.vm-side{stroke:var(--accent);stroke-width:1.3;stroke-dasharray:3 3;opacity:.5;stroke-linecap:round}
+.vm-halo{fill:var(--accent);opacity:.16}
+.vm-dot{fill:var(--accent);stroke:#fff;stroke-width:1.2}
+.vm-pin text{font-size:8px;font-weight:600;fill:var(--ink);
+  paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}
 
 /* ---------- itinerary stops ---------- */
 .stop{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}

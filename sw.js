@@ -1,7 +1,7 @@
 /* Offline shell. Bump VER (and the ?v= in index.html) on each deploy. */
-var VER = 'vietnam-trip-v14';
-var FILES = ['./', './index.html', './styles.css?v=14', './data.js?v=14', './store.js?v=14',
-             './app.js?v=14', './icon.svg', './vietnam-map.png', './manifest.json?v=14'];
+var VER = 'vietnam-trip-v15';
+var FILES = ['./', './index.html', './styles.css?v=15', './data.js?v=15', './store.js?v=15',
+             './app.js?v=15', './icon.svg', './manifest.json?v=15'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VER).then(function (c) { return c.addAll(FILES); })
     .then(function () { return self.skipWaiting(); }));

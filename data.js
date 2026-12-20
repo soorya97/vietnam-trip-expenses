@@ -21,27 +21,28 @@ window.TRIP = {
   rate: 283,          // default: VND per 1 INR. Editable in Settings.
   /* Where we were. x/y are this lon/lat projected into the map's 166x350 viewBox
      (see TRIP.map). `from`/`to` attribute day-to-day spending to a stop. */
-  map: { w: 399, h: 501, img: "vietnam-map.png", },
+  map: { w: 166, h: 350,
+    outline: "M13.5 37 21.6 29.5 34.3 28.4 46.9 27.1 57.7 21.9 70.7 15.7 81.2 20.9 92 25.2 96.5 28.4 102 35.3 108.3 45.6 118.6 56 108.3 62.9 101 68.3 97.4 72.6 93.8 79.1 92 85.5 86.6 89.8 82.1 94.2 80.3 103.9 78.5 111.4 82.1 116.8 87.5 124.3 92.9 130.8 93.8 140.5 100.1 151.3 106.5 158.8 115.5 165.3 123.6 173.9 129.9 181.5 134.4 192.2 139 209.5 142.2 224.6 144.4 239.7 145.4 247.2 141.7 255.8 140.8 263.4 135.3 274.2 127.2 282.8 115.5 289.3 102.9 294.6 95.6 299 92 306.5 88.4 313 82.1 319.4 74.9 325.9 68.6 330.2 63.1 334.5 59.9 330.2 62.2 319.4 65.9 306.5 63.1 299 55.7 296.2 64 284.9 78.5 281.7 85.7 266.6 91.1 262.3 110.1 254.8 111 239.7 109.2 218.1 107.4 203 111 189 104.7 179.3 99.2 168.5 92.9 162.1 86.6 153.4 80.3 140.5 73.1 129.7 66.8 122.2 59.5 114.6 50.5 103.9 45.1 95.2 50.5 84.5 57.7 75.8 48.7 71.5 36.1 71.5 28 60.7 21.6 50Z" },
   stops: [
     { id:"hcmc",   name:"Ho Chi Minh City", short:"HCMC",        region:"South",
       in:"5 Dec",  out:"8 Dec",  nights:3, from:"2026-12-05", to:"2026-12-07",
-      x:226.9, y:406.6, lx:235.9, ly:410.6, anchor:"start",
+      x:95.6, y:287.5, lx:89,  ly:288, anchor:"end",
       note:"Landed 5 Dec after the overnight hop via Hanoi." },
     { id:"sapa",   name:"Sapa", short:"Sapa", region:"North-west highlands",
       in:"8 Dec",  out:"12 Dec", nights:4, from:"2026-12-08", to:"2026-12-11",
-      x:143, y:45.3, lx:134, ly:49.3, anchor:"end",
+      x:44,   y:38.3, lx:52,  ly:39, anchor:"start",
       note:"Flew to Hanoi on the 8th, then up to Lao Cai." },
     { id:"ninh",   name:"Ninh Binh", short:"Ninh Binh", region:"Red River delta",
       in:"12 Dec", out:"15 Dec", nights:3, from:"2026-12-12", to:"2026-12-14",
-      x:204.5, y:110.6, lx:195.5, ly:114.6, anchor:"end",
+      x:82.5, y:83.4, lx:76,  ly:87, anchor:"end",
       note:"Hang Mua, the caves and the Trang An boats." },
     { id:"hanoi",  name:"Hanoi", short:"Hanoi", region:"North",
       in:"15 Dec", out:"18 Dec", nights:3, from:"2026-12-15", to:"2026-12-17",
-      x:200.9, y:86.3, lx:191.9, ly:81.3, anchor:"end",
+      x:80.3, y:66.6, lx:74,  ly:64, anchor:"end",
       note:"Hoan Kiem, train street, and the flight home on the 18th." },
     { id:"halong", name:"Ha Long Bay", short:"Ha Long Bay", region:"Gulf of Tonkin",
       in:"16 Dec", out:"16 Dec", nights:0, dayTrip:"hanoi",
-      x:230, y:90, lx:239, ly:94, anchor:"start",
+      x:102.3, y:69.1, lx:108, ly:70, anchor:"start",
       note:"Day trip out of Hanoi on the 16th." }
   ],
   cats: {

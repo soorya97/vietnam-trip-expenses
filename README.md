@@ -83,13 +83,10 @@ already visited.
 
 ## The map
 
-`vietnam-map.png` is a supplied relief map (399x501). Markers are an SVG overlay sized to the
-image's own pixel grid, so dots and labels keep their shape at any display width.
+The outline in `TRIP.map.outline` is a polygon of real longitude/latitude points along the
+China border, the coast, the Mekong delta and the Cambodia/Laos border, projected
+equirectangularly into a 166x350 viewBox. `scripts/map.py` regenerates it. Stop coordinates in
+`TRIP.stops` come from the same projection, so the markers land in the right place.
 
-Marker positions come from each place's real longitude/latitude, mapped onto the image with a
-two-point linear fit — Vietnam's north tip and the Ca Mau point for latitude, the far west of
-the northern block and the easternmost mainland coast for longitude. `scripts/map.py` holds
-the projection. Ha Long Bay and Sapa carry a small manual nudge so their dots sit on land
-rather than in the gulf or on the artwork's drop shadow.
-
-The image is capped at 330px wide: at 399px across there is no detail to gain by scaling it up.
+It is ~800 bytes of path data against 126 KB for a raster of the same map, it stays sharp at
+any size, and it takes its colours from the theme.
