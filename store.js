@@ -165,26 +165,6 @@ function metrics() {
 }
 
 /* ---------- mutations ---------- */
-function create(d) {
-  var e = {
-    id: uid(),
-    description: String(d.description || '').slice(0, 120),
-    subtitle: '',
-    amount: num(d.amount),
-    currency: d.currency === 'VND' ? 'VND' : 'INR',
-    rate: num(d.rate) > 0 ? num(d.rate) : settings.rate,
-    cat: T.cats[d.cat] ? d.cat : 'misc',
-    date: d.date || T.start,
-    time: d.time || '',
-    location: String(d.location || '').slice(0, 120),
-    notes: String(d.notes || '').slice(0, 500),
-    ref: '', src: '', legs: null, stay: null, lines: null,
-    seed: false,
-    createdAt: now(), updatedAt: now()
-  };
-  items.push(e); persist();
-  return e;
-}
 function update(id, d) {
   var e = get(id); if (!e) return null;
   if (d.description != null) e.description = String(d.description).slice(0, 120);
@@ -200,12 +180,6 @@ function update(id, d) {
   persist();
   return e;
 }
-function remove(id) {
-  var n = items.length;
-  items = items.filter(function (e) { return e.id !== id; });
-  if (items.length !== n) persist();
-  return items.length !== n;
-}
 function setSetting(k, v) {
   if (k === 'rate') { v = num(v); if (!(v > 0)) return false; settings.rate = v; }
   else return false;
@@ -216,7 +190,6 @@ function reseed() {
   items = T.expenses.map(fromSeed);
   persist(); write(K_SEED, true);
 }
-function clearAll() { items = []; persist(); write(K_SEED, true); }
 
 /* ---------- CSV ---------- */
 function q(v) {
@@ -253,43 +226,6 @@ function download(name, text) {
   document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
 }
 
-/* parse a CSV produced by toCSV (or any file with the same header names) */
-function fromCSV(text) {
-  var rows = [], cur = [''], i = 0, inQ = false;
-  for (; i < text.length; i++) {
-    var c = text[i];
-    if (inQ) {
-      if (c === '"' && text[i + 1] === '"') { cur[cur.length - 1] += '"'; i++; }
-      else if (c === '"') inQ = false;
-      else cur[cur.length - 1] += c;
-    } else if (c === '"') inQ = true;
-    else if (c === ',') cur.push('');
-    else if (c === '\n') { rows.push(cur); cur = ['']; }
-    else if (c !== '\r') cur[cur.length - 1] += c;
-  }
-  if (cur.length > 1 || cur[0] !== '') rows.push(cur);
-  if (!rows.length) return { added: 0, skipped: 0 };
-  var head = rows.shift().map(function (h) { return h.trim().toLowerCase(); });
-  var ix = function (n) { return head.indexOf(n); };
-  var labels = {};
-  Object.keys(T.cats).forEach(function (k) { labels[T.cats[k].label.toLowerCase()] = k; });
-  var added = 0, skipped = 0;
-  rows.forEach(function (r) {
-    var desc = r[ix('description')], date = r[ix('date')];
-    var amt = num(r[ix('original_amount')]), cu = (r[ix('original_currency')] || 'INR').toUpperCase();
-    if (!desc || !/^\d{4}-\d{2}-\d{2}$/.test(date || '') || !(amt > 0)) { skipped++; return; }
-    var c = r[ix('category')] || '';
-    create({
-      description: desc, amount: amt, currency: cu,
-      rate: num(r[ix('rate_vnd_per_inr')]) || settings.rate,
-      cat: labels[c.trim().toLowerCase()] || (T.cats[c] ? c : 'misc'),
-      date: date, location: r[ix('location')], notes: r[ix('notes')]
-    });
-    added++;
-  });
-  return { added: added, skipped: skipped };
-}
-
 return {
   trip: T, settings: settings, cats: T.cats, cat: cat, TRIP_DAYS: TRIP_DAYS, MON: MON,
   all: all, get: get, sorted: sorted, groupByDate: groupByDate,
@@ -298,8 +234,7 @@ return {
   inr: inr, vnd: vnd,
   fmtINR: fmtINR, fmtVND: fmtVND, fmtOrig: fmtOrig,
   D: D, dLong: dLong, dMed: dMed, dShort: dShort, daysBetween: daysBetween,
-  create: create, update: update, remove: remove, setSetting: setSetting,
-  reseed: reseed, clearAll: clearAll,
-  toCSV: toCSV, categoryCSV: categoryCSV, dateCSV: dateCSV, fromCSV: fromCSV, download: download
+  update: update, setSetting: setSetting, reseed: reseed,
+  toCSV: toCSV, categoryCSV: categoryCSV, dateCSV: dateCSV, download: download
 };
 })();

@@ -132,12 +132,22 @@ main{padding-top:16px}
 .trend-x span{flex:1;text-align:center;overflow:hidden}
 
 /* ---------- filters ---------- */
-.search{position:relative}
-.search .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut);width:17px;height:17px}
+/* search field with the sort control built into its right-hand end */
+.sbar{display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-sm);transition:border-color .15s,box-shadow .15s;overflow:hidden}
+.sbar:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.sbar > .ico{margin-left:12px;color:var(--mut);width:17px;height:17px}
+.sbar input{flex:1;min-width:0;border:0;background:none;padding:11px 8px 11px 10px;outline:0}
+.sbar input::-webkit-search-cancel-button{-webkit-appearance:none}
+.sbar select{flex:none;border:0;border-left:1px solid var(--line);background:none;outline:0;
+  color:var(--mut);font-size:13px;font-weight:500;padding:11px 30px 11px 11px;appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2364748B' stroke-width='1.8' stroke-linecap='round'><path d='M4 6l4 4 4-4'/></svg>");
+  background-repeat:no-repeat;background-position:right 10px center}
+.sbar select:hover{color:var(--ink)}
+@media(max-width:380px){.sbar select{padding-left:8px;padding-right:26px;font-size:12.5px}}
 .in{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);
   padding:11px 13px;outline:0;transition:border-color .15s,box-shadow .15s}
 .in:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
-.search .in{padding-left:38px}
 select.in{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2364748B' stroke-width='1.8' stroke-linecap='round'><path d='M4 6l4 4 4-4'/></svg>");
   background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}

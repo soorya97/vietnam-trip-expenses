@@ -11,13 +11,13 @@ records, and every figure is clickable.
 | | |
 |---|---|
 | **Overview** | Total spend, daily average, transaction count, six key-figure tiles (largest expense, heaviest day, dong vs rupee split), top categories, a daily bar chart and recent transactions. |
-| **Transactions** | Full ledger grouped by day, with search, category chips, filters (date range, currency, min/max) and four sort orders. |
+| **Transactions** | Full ledger grouped by day, with search, category chips and four sort orders (sort sits inside the search field). |
 | **Analytics** | Category donut and ranking, daily trend, spending patterns per day, currency split, biggest expenses. |
-| **Settings** | Exchange rate, display currency, trip facts, CSV export and import, reload or clear the data. |
+| **Settings** | Exchange rate, trip facts, CSV export, reload the trip data. |
 
-There is no add-expense button — the ledger is the trip as it happened, loaded from
-`data.js`. An existing expense can still be corrected or deleted from its detail page, and a
-CSV can be imported from Settings.
+The ledger is the trip as it happened, loaded from `data.js`. There is no way to add, import
+or delete from the UI — the only edit path is correcting an existing expense from its detail
+page, and **Settings → Reload trip data** puts everything back.
 
 Tap a transaction, category, or bar in any chart to drill in. Transaction detail shows share
 of trip, share of its category, rank, multiple of the average, the conversion that produced
@@ -49,9 +49,9 @@ Amounts are stored in the currency they were paid in, and reported in rupees.
 ## Data
 
 `data.js` is the starting ledger. On first load the app imports it into `localStorage` as
-real, editable records; after that local storage is the source of truth, so expenses can be
-edited or deleted. **Settings → Reload trip data** re-imports from `data.js`,
-replacing whatever is in the browser.
+real, editable records; after that local storage is the source of truth, so an expense
+can be corrected. **Settings → Reload trip data** re-imports from `data.js`, replacing
+whatever is in the browser.
 
 A seed row is terse; `store.js` expands it into the full record shape:
 

@@ -124,8 +124,8 @@ function vOverview() {
         S.dMed(m.peakDay.date) + ' · ' + m.peakDay.n + ' tx', '#/d/' + m.peakDay.date) : '')
     + (m.largest ? tile('trend', 'Largest expense', money(S.inr(m.largest)),
         m.largest.description + ' · ' + S.cat(m.largest.cat).label, '#/e/' + m.largest.id) : '')
-    + tile('swap', 'Paid in dong', money(m.paidVND), pct(m.paidVND, tot).toFixed(0) + '% of spend', '#/tx?cur=VND')
-    + tile('swap', 'Paid in rupees', money(m.paidINR), pct(m.paidINR, tot).toFixed(0) + '% of spend', '#/tx?cur=INR')
+    + tile('swap', 'Paid in dong', money(m.paidVND), pct(m.paidVND, tot).toFixed(0) + '% of spend', '#/analytics')
+    + tile('swap', 'Paid in rupees', money(m.paidINR), pct(m.paidINR, tot).toFixed(0) + '% of spend', '#/analytics')
     + '</div></section>';
 
   /* categories */
@@ -154,18 +154,12 @@ function tile(icon, label, big, sub, href) {
 }
 
 /* ---------- 2. Transactions ---------- */
-var F = { q: '', cat: 'all', cur: 'all', from: '', to: '', min: '', max: '', sort: 'new', open: false };
+var F = { q: '', cat: 'all', sort: 'new' };
 
 function applyFilters() {
   var q = F.q.trim().toLowerCase();
   var list = S.all().filter(function (e) {
     if (F.cat !== 'all' && e.cat !== F.cat) return false;
-    if (F.cur !== 'all' && e.currency !== F.cur) return false;
-    if (F.from && e.date < F.from) return false;
-    if (F.to && e.date > F.to) return false;
-    var v = S.inr(e);
-    if (F.min !== '' && v < parseFloat(F.min)) return false;
-    if (F.max !== '' && v > parseFloat(F.max)) return false;
     if (q) {
       var hay = (e.description + ' ' + S.cat(e.cat).label + ' ' + e.location + ' ' + e.notes + ' ' + (e.subtitle || '')).toLowerCase();
       if (hay.indexOf(q) < 0) return false;
@@ -178,47 +172,24 @@ function applyFilters() {
   else list = S.sorted(list);
   return list;
 }
-function activeFilterCount() {
-  var n = 0;
-  if (F.cur !== 'all') n++;
-  if (F.from) n++; if (F.to) n++;
-  if (F.min !== '') n++; if (F.max !== '') n++;
-  return n;
-}
-
 function vTx() {
   var list = applyFilters(), tot = S.totalINR(list), cats = S.byCategory();
-  var nf = activeFilterCount();
 
   var h = '<div class="stack">';
-  h += '<section class="card card-p"><div class="search" style="margin-bottom:10px">' + ico('search')
-    + '<input class="in" id="q" type="search" placeholder="Search description, category, notes…" value="' + esc(F.q) + '"></div>';
-
-  h += '<div class="chips" style="margin-bottom:10px">'
-    + '<button class="chip' + (F.cat === 'all' ? ' on' : '') + '" data-cat="all">All</button>'
-    + cats.map(function (g) {
-        return '<button class="chip' + (F.cat === g.k ? ' on' : '') + '" data-cat="' + g.k + '">'
-          + esc(S.cat(g.k).label) + '</button>';
-      }).join('') + '</div>';
-
-  h += '<div class="row between" style="gap:8px">'
-    + '<button class="btn ghost sm" id="toggleF">' + ico('filter') + 'Filters' + (nf ? ' · ' + nf : '') + '</button>'
-    + '<select class="in" id="sort" style="width:auto;padding:8px 32px 8px 12px;font-size:13px">'
+  h += '<section class="card card-p">'
+    + '<div class="sbar">' + ico('search')
+    + '<input id="q" type="search" placeholder="Search expenses\u2026" value="' + esc(F.q) + '">'
+    + '<select id="sort" aria-label="Sort order">'
       + opt('new', 'Newest first', F.sort) + opt('old', 'Oldest first', F.sort)
       + opt('high', 'Highest amount', F.sort) + opt('low', 'Lowest amount', F.sort)
     + '</select></div>';
 
-  if (F.open) {
-    h += '<div class="divide" style="margin-top:14px;padding-top:14px"><div class="fgrid">'
-      + fld('From', '<input class="in" type="date" data-f="from" value="' + esc(F.from) + '">')
-      + fld('To', '<input class="in" type="date" data-f="to" value="' + esc(F.to) + '">')
-      + fld('Currency paid in', '<select class="in" data-f="cur">' + opt('all', 'Any', F.cur)
-          + opt('INR', 'Rupees (₹)', F.cur) + opt('VND', 'Dong (₫)', F.cur) + '</select>', 'full')
-      + fld('Min ₹', '<input class="in num" type="number" min="0" data-f="min" value="' + esc(F.min) + '" placeholder="0">')
-      + fld('Max ₹', '<input class="in num" type="number" min="0" data-f="max" value="' + esc(F.max) + '" placeholder="any">')
-      + '</div><button class="btn out sm" id="clearF">Clear filters</button></div>';
-  }
-  h += '</section>';
+  h += '<div class="chips" style="margin-top:10px">'
+    + '<button class="chip' + (F.cat === 'all' ? ' on' : '') + '" data-cat="all">All</button>'
+    + cats.map(function (g) {
+        return '<button class="chip' + (F.cat === g.k ? ' on' : '') + '" data-cat="' + g.k + '">'
+          + esc(S.cat(g.k).label) + '</button>';
+      }).join('') + '</div></section>';
 
   h += '<section class="card card-p"><div class="sec-h"><h3>' + list.length
     + (list.length === 1 ? ' transaction' : ' transactions') + '</h3>'
@@ -338,19 +309,10 @@ function vSettings() {
     + '</div><p class="note" style="margin-top:12px">Each row carries the original amount and currency, '
     + 'the rate used, and the converted rupee value.</p></section>';
 
-  h += '<section class="card card-p"><div class="sec-h"><h3>Import</h3></div>'
-    + '<label class="btn out wide" for="csvFile">' + ico('upload') + 'Import transactions (CSV)</label>'
-    + '<input id="csvFile" type="file" accept=".csv,text/csv" hidden>'
-    + '<p class="note" style="margin-top:12px">Expects the same columns as the export. '
-    + 'Rows are added, nothing is replaced.</p></section>';
-
   h += '<section class="card card-p"><div class="sec-h"><h3>Data</h3></div>'
-    + '<p class="note" style="margin-bottom:13px">Everything is stored in this browser. '
-    + 'Export a CSV before resetting if you want a copy.</p>'
-    + '<div class="stack" style="gap:9px">'
-    + '<button class="btn ghost wide" id="reseed">Reload trip data</button>'
-    + '<button class="btn bad wide" id="clearAll">Delete all transactions</button>'
-    + '</div></section>';
+    + '<p class="note" style="margin-bottom:13px">Edits are stored in this browser only. '
+    + 'Reloading restores the original trip ledger.</p>'
+    + '<button class="btn ghost wide" id="reseed">Reload trip data</button></section>';
 
   return h + '</div>';
 }
@@ -446,10 +408,7 @@ function vExpense(id) {
       + '<div class="txs">' + sameDay.map(function (x) { return txRow(x); }).join('') + '</div></section>';
   }
 
-  h += '<div class="row" style="gap:10px">'
-    + '<button class="btn out grow" data-go="#/edit/' + esc(e.id) + '">' + ico('edit') + 'Edit</button>'
-    + '<button class="btn bad grow" data-del="' + esc(e.id) + '">' + ico('trash') + 'Delete</button>'
-    + '</div>';
+  h += '<button class="btn out wide" data-go="#/edit/' + esc(e.id) + '">' + ico('edit') + 'Edit</button>';
 
   return h + '</div>';
 }
@@ -560,9 +519,7 @@ function vForm(id) {
   h += '<div class="row" style="gap:10px;margin-top:4px">'
     + '<button type="button" class="btn ghost grow" data-go="#/e/' + esc(e.id) + '">Cancel</button>'
     + '<button type="submit" class="btn grow">Save changes</button>'
-    + '</div>'
-    + '<button type="button" class="btn bad wide" style="margin-top:10px" data-del="' + esc(e.id) + '">'
-    + ico('trash') + 'Delete this expense</button>';
+    + '</div>';
 
   return h + '</form>';
 }
@@ -583,8 +540,7 @@ function render() {
     if (qs) {
       qs.split('&').forEach(function (kv) {
         var a = kv.split('=');
-        if (a[0] === 'cur') { F.cur = a[1]; F.open = true; }
-        if (a[0] === 'cat') F.cat = a[1];
+        if (a[0] === 'cat' && T.cats[a[1]]) F.cat = a[1];
       });
       history.replaceState(null, '', '#/tx');
     }
@@ -625,15 +581,6 @@ function wire(page) {
     }
     var sort = document.getElementById('sort');
     if (sort) sort.addEventListener('change', function () { F.sort = sort.value; render(); });
-    var tg = document.getElementById('toggleF');
-    if (tg) tg.addEventListener('click', function () { F.open = !F.open; render(); });
-    var cl = document.getElementById('clearF');
-    if (cl) cl.addEventListener('click', function () {
-      F.cur = 'all'; F.from = ''; F.to = ''; F.min = ''; F.max = ''; render();
-    });
-    [].forEach.call(document.querySelectorAll('[data-f]'), function (i) {
-      i.addEventListener('change', function () { F[i.dataset.f] = i.value; render(); });
-    });
   }
 
   if (page === 'settings') {
@@ -647,27 +594,10 @@ function wire(page) {
         toast('CSV downloaded');
       });
     });
-    var f = document.getElementById('csvFile');
-    if (f) f.addEventListener('change', function () {
-      var file = f.files && f.files[0]; if (!file) return;
-      var r = new FileReader();
-      r.onload = function () {
-        var res = S.fromCSV(String(r.result));
-        toast(res.added + ' added' + (res.skipped ? ', ' + res.skipped + ' skipped' : ''));
-        render();
-      };
-      r.readAsText(file);
-    });
     var rs = document.getElementById('reseed');
     if (rs) rs.addEventListener('click', function () {
       if (confirm('Replace everything with the original trip data? Anything you have added here will be lost.')) {
         S.reseed(); toast('Trip data reloaded'); render();
-      }
-    });
-    var ca = document.getElementById('clearAll');
-    if (ca) ca.addEventListener('click', function () {
-      if (confirm('Delete all ' + S.all().length + ' transactions? This cannot be undone.')) {
-        S.clearAll(); toast('All transactions deleted'); render();
       }
     });
   }
@@ -731,15 +661,6 @@ document.addEventListener('click', function (ev) {
 
   var ch = ev.target.closest('[data-cat]');
   if (ch) { F.cat = ch.dataset.cat; render(); return; }
-
-  var del = ev.target.closest('[data-del]');
-  if (del) {
-    var e = S.get(del.dataset.del);
-    if (e && confirm('Delete "' + e.description + '"? This cannot be undone.')) {
-      S.remove(e.id); toast('Deleted'); go('#/tx'); render();
-    }
-    return;
-  }
 
   if (ev.target.closest('#goSettings')) { go('#/settings'); return; }
 });
