@@ -6,13 +6,13 @@
 <title>Vietnam Trip</title>
 <meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Expense tracker for our Vietnam trip — spending, categories, daily trends and per-expense insights.">
-<link rel="manifest" href="manifest.json?v=11">
+<link rel="manifest" href="manifest.json?v=12">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -32,6 +32,7 @@
   <g id="i-coin"><circle cx="12" cy="12" r="8.5"/><path d="M14.3 9.2a2.8 2.8 0 1 0 0 5.6M10 12h4"/></g>
   <g id="i-tag"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9zM8 8h.01"/></g>
   <!-- ui -->
+  <g id="i-map"><path d="M9 4 3 6.2v14L9 18l6 2 6-2.2v-14L15 6zM9 4v14M15 6v14"/></g>
   <g id="i-grid"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></g>
   <g id="i-list"><path d="M4 6h16M4 12h16M4 18h11"/></g>
   <g id="i-chart"><path d="M5 19v-9M11 19V5M17 19v-6M3 19h18"/></g>
@@ -61,14 +62,15 @@
 <nav class="bot">
   <div class="bot-in">
     <button data-nav="overview"><svg viewBox="0 0 24 24" class="ico"><use href="#i-grid"/></svg>Overview</button>
+    <button data-nav="itinerary"><svg viewBox="0 0 24 24" class="ico"><use href="#i-map"/></svg>Itinerary</button>
     <button data-nav="tx"><svg viewBox="0 0 24 24" class="ico"><use href="#i-list"/></svg>Transactions</button>
     <button data-nav="analytics"><svg viewBox="0 0 24 24" class="ico"><use href="#i-chart"/></svg>Analytics</button>
     <button data-nav="settings"><svg viewBox="0 0 24 24" class="ico"><use href="#i-cog"/></svg>Settings</button>
   </div>
 </nav>
 
-<script src="data.js?v=11"></script>
-<script src="store.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<script src="data.js?v=12"></script>
+<script src="store.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

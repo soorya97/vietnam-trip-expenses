@@ -136,7 +136,75 @@ function vOverview() {
 
   return h + '</div>';
 }
-/* ---------- 2. Transactions ---------- */
+/* ---------- 2. Itinerary ---------- */
+function stopSpend(st) {
+  if (!st.from) return null;
+  return S.totalINR(S.all().filter(function (e) {
+    return e.date >= st.from && e.date <= st.to;
+  }));
+}
+
+function vietnamMap() {
+  var m = T.map, stops = T.stops;
+  var base = stops.filter(function (s) { return !s.dayTrip; });
+  var route = base.map(function (s) { return s.x + ',' + s.y; }).join(' ');
+
+  var side = stops.filter(function (s) { return s.dayTrip; }).map(function (s) {
+    var from = stops.filter(function (b) { return b.id === s.dayTrip; })[0];
+    return from ? '<line x1="' + from.x + '" y1="' + from.y + '" x2="' + s.x + '" y2="' + s.y
+      + '" class="vm-side"/>' : '';
+  }).join('');
+
+  var pins = stops.map(function (s) {
+    return '<g class="vm-pin">'
+      + '<circle cx="' + s.x + '" cy="' + s.y + '" r="6" class="vm-halo"/>'
+      + '<circle cx="' + s.x + '" cy="' + s.y + '" r="3.1" class="vm-dot"/>'
+      + '<text x="' + s.lx + '" y="' + s.ly + '" text-anchor="' + s.anchor + '">'
+      + esc(s.short) + '</text></g>';
+  }).join('');
+
+  return '<div class="vmap"><svg viewBox="0 0 ' + m.w + ' ' + m.h + '" role="img"'
+    + ' aria-label="Map of Vietnam with the places visited marked">'
+    + '<path d="' + m.outline + '" class="vm-land"/>'
+    + '<polyline points="' + route + '" class="vm-route"/>' + side + pins
+    + '</svg></div>';
+}
+
+function vItinerary() {
+  var stops = T.stops;
+  var nights = stops.reduce(function (a, s) { return a + s.nights; }, 0);
+
+  var h = '<div class="stack">';
+  h += '<section class="card card-p"><div class="sec-h"><h3>Route</h3>'
+    + '<span class="mut sm">' + stops.filter(function (s) { return !s.dayTrip; }).length
+    + ' bases \u00b7 ' + nights + ' nights</span></div>'
+    + vietnamMap() + '</section>';
+
+  h += '<section class="card card-p"><div class="sec-h"><h3>Stops</h3></div>';
+  h += stops.map(function (s, i) {
+    var spend = stopSpend(s);
+    return '<div class="stop">'
+      + '<span class="stop-n">' + (s.dayTrip ? '\u00b7' : (i + 1)) + '</span>'
+      + '<span class="stop-t"><b>' + esc(s.name) + '</b>'
+      + '<small>' + esc(s.in) + (s.nights ? ' \u2013 ' + esc(s.out) + ' \u00b7 '
+          + s.nights + (s.nights === 1 ? ' night' : ' nights') : ' \u00b7 day trip')
+      + ' \u00b7 ' + esc(s.region) + '</small>'
+      + '<em>' + esc(s.note) + '</em></span>'
+      + (spend != null ? '<span class="stop-a num">' + S.fmtINR(spend) + '</span>' : '')
+      + '</div>';
+  }).join('');
+  var attributed = stops.reduce(function (a, s) { return a + (stopSpend(s) || 0); }, 0);
+  var outside = S.totalINR() - attributed;
+  h += '<p class="note" style="margin-top:14px">Each amount covers everything dated during that '
+    + 'stretch \u2014 the stay itself and the journey into it included. ' + S.fmtINR(outside)
+    + ' sits outside the split: the bookings paid before the trip, plus the travel days on '
+    + '4 and 18 Dec. Ha Long Bay fell inside the Hanoi stretch, so its spending is counted '
+    + 'there.</p></section>';
+
+  return h + '</div>';
+}
+
+/* ---------- 3. Transactions ---------- */
 var F = { q: '', cat: 'all', sort: 'new' };
 
 function applyFilters() {
@@ -200,7 +268,7 @@ function fld(label, control, cls) {
   return '<div class="fld' + (cls ? ' ' + cls : '') + '"><label class="fl">' + esc(label) + '</label>' + control + '</div>';
 }
 
-/* ---------- 3. Analytics ---------- */
+/* ---------- 4. Analytics ---------- */
 function vAnalytics() {
   var m = S.metrics(), tot = m.total;
   var segs = m.cats.map(function (g) { return { v: g.inr, c: S.cat(g.k).color }; });
@@ -264,7 +332,7 @@ function catPerDay(k, m) {
   return (g ? g.inr : 0) / m.tripDays;
 }
 
-/* ---------- 4. Settings ---------- */
+/* ---------- 5. Settings ---------- */
 function vSettings() {
   var m = S.metrics();
   var h = '<div class="stack">';
@@ -525,7 +593,7 @@ function vForm(id) {
 }
 
 /* ---------- router ---------- */
-var NAV = { overview: 1, tx: 1, analytics: 1, settings: 1 };
+var NAV = { overview: 1, itinerary: 1, tx: 1, analytics: 1, settings: 1 };
 function render() {
   var raw = (location.hash || '#/overview').replace(/^#\/?/, '');
   var qs = raw.indexOf('?') > -1 ? raw.slice(raw.indexOf('?') + 1) : '';
@@ -546,6 +614,7 @@ function render() {
     }
     html = vTx();
   }
+  else if (page === 'itinerary') html = vItinerary();
   else if (page === 'analytics') html = vAnalytics();
   else if (page === 'settings') html = vSettings();
   else { page = 'overview'; html = vOverview(); }

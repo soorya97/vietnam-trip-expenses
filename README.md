@@ -16,6 +16,7 @@ On the trip-wide daily chart, bookings paid before the trip (the visas and the i
 13–15 Nov) are counted on the first trip day rather than shown as their own November bars.
 The day page for 4 Dec folds them in too, so chart and page agree, and each row still shows
 its real date. Category charts keep the actual dates.
+| **Itinerary** | The five places visited, on a map of Vietnam with the route drawn between them, plus dates, nights and what was spent at each. |
 | **Transactions** | Full ledger grouped by day, with search, category chips and four sort orders (sort sits inside the search field). |
 | **Analytics** | Category donut and ranking, daily trend, spending patterns per day, currency split, biggest expenses. |
 | **Settings** | Exchange rate, trip facts, CSV export, reload the trip data. |
@@ -80,3 +81,13 @@ is served publicly.
 `index.html` loads its assets with a `?v=N` query. **Bump that `N` and `VER` in `sw.js` on
 every deploy**, or GitHub Pages' cache will keep serving the old files to anyone who has
 already visited.
+
+## The map
+
+The Vietnam outline in `TRIP.map.outline` is a hand-checked polygon: real longitude/latitude
+points along the China border, the coast, the Mekong delta and the Cambodia/Laos border,
+projected equirectangularly into a 166x350 viewBox. `scripts/map.py` regenerates it if the
+projection or the point list changes. Stop coordinates in `TRIP.stops` come from the same
+projection, so markers land in the right place.
+
+It is vector, so it stays sharp at any size and takes its colours from the theme.
