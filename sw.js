@@ -1,6 +1,6 @@
 /* tiny offline cache — bump VER to invalidate */
-var VER = 'vietnam-trip-v4';
-var FILES = ['./', './index.html', './app.js?v=4', './data.js?v=4', './icon.svg', './manifest.json?v=4'];
+var VER = 'vietnam-trip-v5';
+var FILES = ['./', './index.html', './app.js?v=5', './data.js?v=5', './icon.svg', './manifest.json?v=5'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VER).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });

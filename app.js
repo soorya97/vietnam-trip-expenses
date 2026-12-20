@@ -88,7 +88,8 @@ function groupByDate(list) {
 var FILTER = 'all';
 
 function vLedger() {
-  var list = all().slice().sort(function (a, b) { return b.date < a.date ? -1 : 1; });
+  // newest day first; within a day, keep the order they were entered in
+  var list = all().slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   if (FILTER !== 'all') list = list.filter(function (e) { return e.cat === FILTER; });
   var tot = total(), cts = catTotals();
 
@@ -257,8 +258,9 @@ function vInsights() {
     return '<i title="' + dShort(k) + ': ' + fmt(dayMap[k]) + '" style="height:'
       + Math.max(3, dayMap[k] / maxDay * 100).toFixed(1) + '%"></i>';
   }).join('') + '</div><div class="tl">' + dayKeys.map(function (k) {
-    return '<span>' + D(k).getDate() + ' ' + MON[D(k).getMonth()] + '</span>';
-  }).join('') + '</div><p class="small muted" style="margin:12px 0 0">Peak day '
+    return '<span>' + D(k).getDate() + '</span>';
+  }).join('') + '</div><p class="small muted" style="margin:12px 0 0">'
+    + dShort(dayKeys[0]) + ' to ' + dShort(dayKeys[dayKeys.length - 1]) + ', days with spend only. Peak '
     + dShort(dayKeys.reduce(function (a, b) { return dayMap[b] > dayMap[a] ? b : a; }))
     + ' at ' + fmt(maxDay) + '.</p></div>';
 

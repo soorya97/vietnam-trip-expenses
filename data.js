@@ -19,6 +19,7 @@ window.TRIP = {
     transport: { label: "Transport", icon: "car",    color: "#4bc0c8" },
     food:      { label: "Food",      icon: "food",   color: "#ff8a5b" },
     activity:  { label: "Activities",icon: "star",   color: "#ef6ea8" },
+    shopping:  { label: "Shopping",  icon: "bag",    color: "#e0c15c" },
     misc:      { label: "Other",     icon: "tag",    color: "#8b93a6" }
   },
   expenses: [
@@ -88,6 +89,143 @@ window.TRIP = {
     { id:"s-hanoi", t:"Hanoi", s:"#Sunny1 · kitchen, rooftop · Hoàn Kiếm",
       amt:8997.55, date:"2026-12-15", cat:"stay", src:"Stays/Hanoi - Reservation Details.pdf",
       stay:{ in:"Tue, Dec 15 · 2:00 PM", out:"Fri, Dec 18 · 11:00 AM", nights:3,
-             where:"Hoàn Kiếm, Hanoi", host:"Tea" } }
+             where:"Hoàn Kiếm, Hanoi", host:"Tea" } },
+
+    // ---- Day-to-day spending -----------------------------------------
+    // ---- Dec 4 ----
+    { id:"d04-01", t:"Currency conversion",           amt:1000,      date:"2026-12-04", cat:"misc" },
+    { id:"d04-02", t:"Cab to airport",                amt:550,       date:"2026-12-04", cat:"transport" },
+    { id:"d04-03", t:"Jio international roaming",     amt:951,       date:"2026-12-04", cat:"misc" },
+    { id:"d04-04", t:"Niloufer cafe",                 amt:740,       date:"2026-12-04", cat:"food" },
+    { id:"d04-05", t:"Dinner",                        amt:1058,      date:"2026-12-04", cat:"food" },
+
+    // ---- Dec 5 ----
+    { id:"d05-01", t:"Airport scam",                  vnd:400000,    date:"2026-12-05", cat:"misc" },
+    { id:"d05-02", t:"Cab to room from airport",      amt:360,       date:"2026-12-05", cat:"transport" },
+    { id:"d05-03", t:"Sugarcane juice",               vnd:24000,     date:"2026-12-05", cat:"food" },
+    { id:"d05-04", t:"SIM cards",                     vnd:360000,    date:"2026-12-05", cat:"misc" },
+    { id:"d05-05", t:"Lunch",                         amt:325,       date:"2026-12-05", cat:"food" },
+    { id:"d05-06", t:"Klook activities",              amt:6987,      date:"2026-12-05", cat:"activity" },
+    { id:"d05-07", t:"Pineapple",                     vnd:50000,     date:"2026-12-05", cat:"food" },
+    { id:"d05-08", t:"Cab",                           amt:111,       date:"2026-12-05", cat:"transport" },
+    { id:"d05-09", t:"Water — 3L",                    vnd:32000,     date:"2026-12-05", cat:"food" },
+    { id:"d05-10", t:"Dinner",                        amt:1668,      date:"2026-12-05", cat:"food" },
+    { id:"d05-11", t:"Fruits",                        vnd:60000,     date:"2026-12-05", cat:"food" },
+    { id:"d05-12", t:"Cab",                           amt:96,        date:"2026-12-05", cat:"transport" },
+
+    // ---- Dec 6 ----
+    { id:"d06-01", t:"Juice",                         vnd:50000,     date:"2026-12-06", cat:"food" },
+    { id:"d06-02", t:"Gun shooting",                  vnd:4239,      date:"2026-12-06", cat:"activity" },
+    { id:"d06-03", t:"Tips",                          vnd:20000,     date:"2026-12-06", cat:"misc" },
+    { id:"d06-04", t:"Ice cream",                     vnd:20000,     date:"2026-12-06", cat:"food" },
+    { id:"d06-05", t:"Chocolate",                     vnd:120000,    date:"2026-12-06", cat:"shopping" },
+    { id:"d06-06", t:"Grab pass",                     vnd:25000,     date:"2026-12-06", cat:"transport" },
+    { id:"d06-07", t:"7-Eleven",                      amt:340,       date:"2026-12-06", cat:"food" },
+    { id:"d06-08", t:"Grab",                          amt:89,        date:"2026-12-06", cat:"transport" },
+    { id:"d06-09", t:"Dinner",                        vnd:340000,    date:"2026-12-06", cat:"food" },
+
+    // ---- Dec 7 ----
+    { id:"d07-01", t:"Sapa bus",                      amt:3281,      date:"2026-12-07", cat:"transport" },
+    { id:"d07-02", t:"Eggs",                          vnd:32000,     date:"2026-12-07", cat:"food" },
+    { id:"d07-03", t:"Banana",                        vnd:20000,     date:"2026-12-07", cat:"food" },
+    { id:"d07-04", t:"Pineapple",                     vnd:50000,     date:"2026-12-07", cat:"food" },
+    { id:"d07-05", t:"Oil and Lays",                  amt:142,       date:"2026-12-07", cat:"food" },
+    { id:"d07-06", t:"Cab to mall",                   amt:129,       date:"2026-12-07", cat:"transport" },
+    { id:"d07-07", t:"Cab to lunch",                  amt:132,       date:"2026-12-07", cat:"transport" },
+    { id:"d07-08", t:"Lunch",                         amt:2225,      date:"2026-12-07", cat:"food" },
+    { id:"d07-09", t:"Cab to home",                   amt:92,        date:"2026-12-07", cat:"transport" },
+
+    // ---- Dec 8 ----
+    { id:"d08-01", t:"7-Eleven",                      amt:170,       date:"2026-12-08", cat:"food" },
+    { id:"d08-02", t:"Cab to airport",                amt:429,       date:"2026-12-08", cat:"transport" },
+    { id:"d08-03", t:"Lunch",                         vnd:176000,    date:"2026-12-08", cat:"food" },
+    { id:"d08-04", t:"Washroom",                      vnd:6000,      date:"2026-12-08", cat:"misc" },
+    { id:"d08-05", t:"Bike rentals",                  vnd:600000,    date:"2026-12-08", cat:"transport" },
+    { id:"d08-06", t:"Dinner",                        vnd:524000,    date:"2026-12-08", cat:"food" },
+    { id:"d08-07", t:"Mini mart",                     vnd:129000,    date:"2026-12-08", cat:"food" },
+
+    // ---- Dec 9 ----
+    { id:"d09-01", t:"Activities",                    amt:9500,      date:"2026-12-09", cat:"activity" },
+    { id:"d09-02", t:"Petrol",                        vnd:40000,     date:"2026-12-09", cat:"transport" },
+    { id:"d09-03", t:"Snacks",                        vnd:40000,     date:"2026-12-09", cat:"food" },
+    { id:"d09-04", t:"Drone",                         vnd:225000,    date:"2026-12-09", cat:"activity" },
+    { id:"d09-05", t:"Drone",                         vnd:200000,    date:"2026-12-09", cat:"activity" },
+    { id:"d09-06", t:"Snacks",                        vnd:75000,     date:"2026-12-09", cat:"food" },
+    { id:"d09-07", t:"Dinner",                        vnd:530000,    date:"2026-12-09", cat:"food" },
+    { id:"d09-08", t:"Banana",                        vnd:30000,     date:"2026-12-09", cat:"food" },
+    { id:"d09-09", t:"Massage",                       vnd:200000,    date:"2026-12-09", cat:"activity" },
+
+    // ---- Dec 10 ----
+    { id:"d10-01", t:"Alpine coaster picture",        vnd:100000,    date:"2026-12-10", cat:"activity" },
+    { id:"d10-02", t:"Lunch",                         vnd:205000,    date:"2026-12-10", cat:"food" },
+    { id:"d10-03", t:"Moana Sapa",                    vnd:200000,    date:"2026-12-10", cat:"activity" },
+    { id:"d10-04", t:"Dinner",                        vnd:433000,    date:"2026-12-10", cat:"food" },
+    { id:"d10-05", t:"Fruits",                        vnd:140000,    date:"2026-12-10", cat:"food" },
+    { id:"d10-06", t:"Massage",                       vnd:300000,    date:"2026-12-10", cat:"activity" },
+
+    // ---- Dec 11 ----
+    { id:"d11-01", t:"Fansipan activity",             amt:8556,      date:"2026-12-11", cat:"activity" },
+    { id:"d11-02", t:"Bus to Ninh Binh",              amt:4563,      date:"2026-12-11", cat:"transport" },
+    { id:"d11-03", t:"Banana",                        vnd:20000,     date:"2026-12-11", cat:"food" },
+    { id:"d11-04", t:"Boxing",                        vnd:10000,     date:"2026-12-11", cat:"activity" },
+    { id:"d11-05", t:"Dinner",                        vnd:218000,    date:"2026-12-11", cat:"food" },
+    { id:"d11-06", t:"Ice cream",                     vnd:40000,     date:"2026-12-11", cat:"food" },
+    { id:"d11-07", t:"Fridge magnet",                 vnd:70000,     date:"2026-12-11", cat:"shopping" },
+
+    // ---- Dec 12 ----
+    { id:"d12-01", t:"Snacks",                        vnd:180000,    date:"2026-12-12", cat:"food" },
+    { id:"d12-02", t:"Washroom",                      vnd:6000,      date:"2026-12-12", cat:"misc" },
+    { id:"d12-03", t:"Washroom",                      vnd:6000,      date:"2026-12-12", cat:"misc" },
+    { id:"d12-04", t:"Car to stay",                   vnd:62400,     date:"2026-12-12", cat:"transport" },
+    { id:"d12-05", t:"Dinner",                        vnd:583000,    date:"2026-12-12", cat:"food" },
+    { id:"d12-06", t:"Shopping",                      vnd:110000,    date:"2026-12-12", cat:"shopping" },
+
+    // ---- Dec 13 ----
+    { id:"d13-01", t:"Mua caves",                     vnd:300000,    date:"2026-12-13", cat:"activity" },
+    { id:"d13-02", t:"Coconut",                       vnd:60000,     date:"2026-12-13", cat:"food" },
+    { id:"d13-03", t:"Lunch",                         vnd:448000,    date:"2026-12-13", cat:"food" },
+    { id:"d13-04", t:"Chat items",                    vnd:170000,    date:"2026-12-13", cat:"food" },
+    { id:"d13-05", t:"Mart",                          vnd:58000,     date:"2026-12-13", cat:"food" },
+    { id:"d13-06", t:"Bus to Hanoi",                  vnd:500000,    date:"2026-12-13", cat:"transport" },
+    { id:"d13-07", t:"Dinner",                        vnd:295000,    date:"2026-12-13", cat:"food" },
+
+    // ---- Dec 14 ----
+    { id:"d14-01", t:"Hat",                           vnd:60000,     date:"2026-12-14", cat:"shopping" },
+    { id:"d14-02", t:"Lunch",                         vnd:485000,    date:"2026-12-14", cat:"food" },
+    { id:"d14-03", t:"Boat ride",                     vnd:600000,    date:"2026-12-14", cat:"activity" },
+    { id:"d14-04", t:"Tips",                          vnd:10000,     date:"2026-12-14", cat:"misc" },
+    { id:"d14-05", t:"Dinner",                        vnd:255000,    date:"2026-12-14", cat:"food" },
+    { id:"d14-06", t:"Water",                         vnd:40000,     date:"2026-12-14", cat:"food" },
+    { id:"d14-07", t:"Glue stick",                    vnd:15000,     date:"2026-12-14", cat:"misc" },
+
+    // ---- Dec 15 ----
+    { id:"d15-01", t:"Electric bikes",                vnd:400000,    date:"2026-12-15", cat:"transport" },
+    { id:"d15-02", t:"Tips",                          vnd:100000,    date:"2026-12-15", cat:"misc" },
+    { id:"d15-03", t:"Lunch",                         vnd:370000,    date:"2026-12-15", cat:"food" },
+    { id:"d15-04", t:"Mango smoothie",                vnd:80000,     date:"2026-12-15", cat:"food" },
+    { id:"d15-05", t:"Dinner",                        vnd:504000,    date:"2026-12-15", cat:"food" },
+    { id:"d15-06", t:"Ice creams",                    amt:330,       date:"2026-12-15", cat:"food" },
+
+    // ---- Dec 16 ----
+    { id:"d16-01", t:"Ha Long Bay Klook activity",    amt:8507,      date:"2026-12-16", cat:"activity" },
+    { id:"d16-02", t:"Dinner",                        vnd:341000,    date:"2026-12-16", cat:"food" },
+    { id:"d16-03", t:"Ice cream",                     vnd:79000,     date:"2026-12-16", cat:"food" },
+
+    // ---- Dec 17 ----
+    { id:"d17-01", t:"Train street mango",            vnd:200000,    date:"2026-12-17", cat:"food" },
+    { id:"d17-02", t:"McDonald's order",              amt:423,       date:"2026-12-17", cat:"food" },
+    { id:"d17-03", t:"Cab to mall",                   amt:169,       date:"2026-12-17", cat:"transport" },
+    { id:"d17-04", t:"Mall shopping",                 amt:7481,      date:"2026-12-17", cat:"shopping" },
+    { id:"d17-05", t:"Mall food",                     amt:563,       date:"2026-12-17", cat:"food" },
+    { id:"d17-06", t:"My dress",                      amt:1760,      date:"2026-12-17", cat:"shopping" },
+    { id:"d17-07", t:"Dresses and gifts for family",  amt:2390,      date:"2026-12-17", cat:"shopping" },
+    { id:"d17-08", t:"Cab to home",                   amt:203,       date:"2026-12-17", cat:"transport" },
+    { id:"d17-09", t:"Dinner",                        vnd:550000,    date:"2026-12-17", cat:"food" },
+    { id:"d17-10", t:"Shopping",                      amt:283,       date:"2026-12-17", cat:"shopping" },
+    { id:"d17-11", t:"Ice cream",                     amt:438,       date:"2026-12-17", cat:"food" },
+
+    // ---- Dec 18 ----
+    { id:"d18-01", t:"Cab to airport",                amt:895,       date:"2026-12-18", cat:"transport" },
+    { id:"d18-02", t:"Cab to home",                   amt:625,       date:"2026-12-18", cat:"transport" },
   ]
 };
