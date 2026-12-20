@@ -157,17 +157,18 @@ function vietnamMap() {
 
   var pins = stops.map(function (s) {
     return '<g class="vm-pin">'
-      + '<circle cx="' + s.x + '" cy="' + s.y + '" r="6" class="vm-halo"/>'
-      + '<circle cx="' + s.x + '" cy="' + s.y + '" r="3.1" class="vm-dot"/>'
+      + '<circle cx="' + s.x + '" cy="' + s.y + '" r="9" class="vm-halo"/>'
+      + '<circle cx="' + s.x + '" cy="' + s.y + '" r="4.2" class="vm-dot"/>'
       + '<text x="' + s.lx + '" y="' + s.ly + '" text-anchor="' + s.anchor + '">'
       + esc(s.short) + '</text></g>';
   }).join('');
 
-  return '<div class="vmap"><svg viewBox="0 0 ' + m.w + ' ' + m.h + '" role="img"'
-    + ' aria-label="Map of Vietnam with the places visited marked">'
-    + '<path d="' + m.outline + '" class="vm-land"/>'
+  return '<figure class="vmap">'
+    + '<img src="' + esc(m.img) + '" width="' + m.w + '" height="' + m.h + '"'
+    + ' alt="Relief map of Vietnam" decoding="async">'
+    + '<svg viewBox="0 0 ' + m.w + ' ' + m.h + '" aria-hidden="true">'
     + '<polyline points="' + route + '" class="vm-route"/>' + side + pins
-    + '</svg></div>';
+    + '</svg></figure>';
 }
 
 function vItinerary() {
@@ -337,14 +338,14 @@ function vSettings() {
   var m = S.metrics();
   var h = '<div class="stack">';
 
-  h += '<section class="card card-p"><div class="sec-h"><h3>Currency</h3></div>'
-    + fld('Dong per ₹1 (default rate)',
-        '<input class="in num" id="setRate" type="number" step="0.01" min="0.01" value="' + S.settings.rate + '">')
-    + '<p class="note">That is ₹' + (1 / S.settings.rate).toFixed(6) + ' per ₫1. '
-    + 'Each expense stores the rate it was entered with, so changing this never rewrites past records — '
-    + 'it only applies to new ones.</p>'
-    + '<p class="note" style="margin-top:10px">Totals are always reported in rupees. '
-    + 'Each expense also shows the dong amount it was actually paid in.</p>'
+  h += '<section class="card card-p"><div class="sec-h"><h3>Currency</h3></div><dl>'
+    + kv('Reporting currency', 'Indian rupees (₹)')
+    + kv('Spent locally in', 'Vietnamese dong (₫)')
+    + kv('Rate used', '₫' + S.settings.rate + ' per ₹1')
+    + kv('Inverted', '₹' + (1 / S.settings.rate).toFixed(6) + ' per ₫1')
+    + '</dl><p class="note" style="margin-top:13px">Every expense carries the rate it was '
+    + 'recorded with, so each dong figure converts at that rate. Totals are reported in '
+    + 'rupees; each expense also shows the dong amount it was actually paid in.</p>'
     + '</section>';
 
   h += '<section class="card card-p"><div class="sec-h"><h3>Trip</h3></div><dl>'
@@ -364,9 +365,9 @@ function vSettings() {
     + 'the rate used, and the converted rupee value.</p></section>';
 
   h += '<section class="card card-p"><div class="sec-h"><h3>Data</h3></div>'
-    + '<p class="note" style="margin-bottom:13px">Edits are stored in this browser only. '
-    + 'Reloading restores the original trip ledger.</p>'
-    + '<button class="btn ghost wide" id="reseed">Reload trip data</button></section>';
+    + '<p class="note">A fixed record of the trip — nothing here can be changed from the '
+    + 'site. Figures come from the booking PDFs and the trip log; export a CSV above to work '
+    + 'with them elsewhere.</p></section>';
 
   return h + '</div>';
 }
@@ -462,8 +463,6 @@ function vExpense(id) {
       + '<div class="txs">' + sameDay.map(function (x) { return txRow(x); }).join('') + '</div></section>';
   }
 
-  h += '<button class="btn out wide" data-go="#/edit/' + esc(e.id) + '">' + ico('edit') + 'Edit</button>';
-
   return h + '</div>';
 }
 
@@ -549,49 +548,6 @@ function preRange(pre) {
   return a === b ? a : a + ' to ' + b;
 }
 
-/* ---------- 8. Edit form ---------- */
-function vForm(id) {
-  var e = S.get(id);
-  if (!e) return '<div class="empty"><b>Transaction not found</b></div>';
-  var cur = e.currency, rate = e.rate || S.settings.rate;
-
-  var h = backTo('#/e/' + e.id, 'Transaction');
-  h += '<form class="card card-p" id="exForm" novalidate>'
-    + '<div class="sec-h"><h3>Edit expense</h3></div>';
-
-  h += fld('Description', '<input class="in" name="description" required maxlength="120" placeholder="Dinner in Hanoi" value="'
-        + esc(e.description) + '">');
-  h += '<div class="fgrid">'
-    + fld('Amount', '<input class="in num" name="amount" type="number" step="0.01" min="0" required placeholder="0.00" value="'
-        + e.amount + '">')
-    + fld('Currency', '<select class="in" name="currency" id="curSel">'
-        + opt('INR', '₹ Rupees', cur) + opt('VND', '₫ Dong', cur) + '</select>')
-    + '</div>';
-  h += '<div id="rateWrap"' + (cur === 'VND' ? '' : ' hidden') + '>'
-    + fld('Exchange rate (₫ per ₹1)',
-        '<input class="in num" name="rate" type="number" step="0.01" min="0.01" value="' + rate + '">')
-    + '<p class="note" id="conv" style="margin:-4px 0 13px"></p></div>';
-  h += '<div class="fgrid">'
-    + fld('Category', '<select class="in" name="cat">'
-        + Object.keys(T.cats).map(function (k) {
-            return opt(k, T.cats[k].label, e.cat);
-          }).join('') + '</select>', 'full')
-    + fld('Date', '<input class="in" name="date" type="date" required value="' + esc(e.date) + '">')
-    + fld('Time (optional)', '<input class="in" name="time" type="time" value="' + esc(e.time) + '">')
-    + '</div>';
-  h += fld('Location (optional)', '<input class="in" name="location" maxlength="120" placeholder="Hanoi" value="'
-        + esc(e.location) + '">');
-  h += fld('Notes (optional)', '<textarea class="in" name="notes" rows="2" maxlength="500" placeholder="">'
-        + esc(e.notes) + '</textarea>');
-
-  h += '<div class="row" style="gap:10px;margin-top:4px">'
-    + '<button type="button" class="btn ghost grow" data-go="#/e/' + esc(e.id) + '">Cancel</button>'
-    + '<button type="submit" class="btn grow">Save changes</button>'
-    + '</div>';
-
-  return h + '</form>';
-}
-
 /* ---------- router ---------- */
 var NAV = { overview: 1, itinerary: 1, tx: 1, analytics: 1, settings: 1 };
 function render() {
@@ -603,7 +559,6 @@ function render() {
   if (page === 'e') html = vExpense(decodeURIComponent(p[1] || ''));
   else if (page === 'c') html = vCategory(decodeURIComponent(p[1] || ''));
   else if (page === 'd') html = vDay(decodeURIComponent(p[1] || ''));
-  else if (page === 'edit') html = vForm(decodeURIComponent(p[1] || ''));
   else if (page === 'tx') {
     if (qs) {
       qs.split('&').forEach(function (kv) {
@@ -624,7 +579,7 @@ function render() {
   document.getElementById('brandSub').textContent =
     S.dMed(T.start).replace(' ' + S.D(T.start).getFullYear(), '') + ' – ' + S.dMed(T.end);
 
-  var navKey = NAV[page] ? page : (page === 'e' || page === 'edit' ? 'tx'
+  var navKey = NAV[page] ? page : (page === 'e' ? 'tx'
                 : page === 'c' ? 'analytics' : 'overview');
   [].forEach.call(document.querySelectorAll('[data-nav]'), function (b) {
     b.classList.toggle('on', b.dataset.nav === navKey);
@@ -653,7 +608,6 @@ function wire(page) {
   }
 
   if (page === 'settings') {
-    bindNum('setRate', function (v) { if (S.setSetting('rate', v)) { toast('Rate saved'); render(); } });
     [].forEach.call(document.querySelectorAll('[data-export]'), function (b) {
       b.addEventListener('click', function () {
         var k = b.dataset.export;
@@ -663,58 +617,8 @@ function wire(page) {
         toast('CSV downloaded');
       });
     });
-    var rs = document.getElementById('reseed');
-    if (rs) rs.addEventListener('click', function () {
-      if (confirm('Replace everything with the original trip data? Anything you have added here will be lost.')) {
-        S.reseed(); toast('Trip data reloaded'); render();
-      }
-    });
   }
 
-  if (page === 'edit') {
-    var form = document.getElementById('exForm');
-    var curSel = document.getElementById('curSel');
-    var wrap = document.getElementById('rateWrap');
-    var conv = document.getElementById('conv');
-
-    function refresh() {
-      var fd = new FormData(form);
-      var isV = fd.get('currency') === 'VND';
-      wrap.hidden = !isV;
-      if (isV && conv) {
-        var amt = parseFloat(fd.get('amount')) || 0, r = parseFloat(fd.get('rate')) || S.settings.rate;
-        conv.innerHTML = S.fmtVND(amt) + ' is <b>' + S.fmtINR(amt / r, 2) + '</b> at ₫' + r + ' to ₹1.';
-      }
-    }
-    curSel.addEventListener('change', refresh);
-    form.addEventListener('input', refresh);
-    refresh();
-
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var fd = new FormData(form);
-      var d = {
-        description: fd.get('description'), amount: fd.get('amount'),
-        currency: fd.get('currency'), rate: fd.get('rate'), cat: fd.get('cat'),
-        date: fd.get('date'), time: fd.get('time'),
-        location: fd.get('location'), notes: fd.get('notes')
-      };
-      if (!String(d.description || '').trim()) { toast('Add a description'); return; }
-      if (!(parseFloat(d.amount) > 0)) { toast('Enter an amount'); return; }
-      if (!d.date) { toast('Pick a date'); return; }
-      var id = decodeURIComponent((location.hash.split('?')[0]).split('/')[2] || '');
-      S.update(id, d); toast('Saved'); go('#/e/' + id);
-    });
-  }
-}
-function bindNum(id, fn, allowBlank) {
-  var el = document.getElementById(id); if (!el) return;
-  el.addEventListener('change', function () {
-    var v = el.value.trim();
-    if (v === '' && allowBlank) return fn('');
-    if (!(parseFloat(v) > 0)) { toast('Enter a number above zero'); return; }
-    fn(v);
-  });
 }
 function debounce(fn, ms) {
   var t; return function () { clearTimeout(t); t = setTimeout(fn, ms); };

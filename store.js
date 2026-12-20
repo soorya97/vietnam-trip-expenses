@@ -1,6 +1,7 @@
-/* Vietnam Trip — data layer.
-   Owns the expense records, settings, currency conversion and derived metrics.
-   Views read from here and never compute money themselves.
+/* Vietnam Trip — data layer. Read-only.
+   The ledger is a fixed record: it comes from data.js and nothing writes back,
+   so there is no storage layer and no mutation API. Views read from here and
+   never compute money themselves.
 
    Rate convention: `rate` is VND per 1 INR (e.g. 283). The spec's
    exchangeRate (INR per VND) is simply 1 / rate and is shown alongside it.
@@ -10,25 +11,12 @@ window.Store = (function () {
 'use strict';
 
 var T = window.TRIP;
-var K_EXP = 'vt:expenses:v1', K_SET = 'vt:settings:v1', K_SEED = 'vt:seeded:v1';
 
 /* ---------- helpers ---------- */
-function uid() { return 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-function now() { return new Date().toISOString(); }
 function num(x) { var n = parseFloat(x); return isFinite(n) ? n : 0; }
 
-function read(k, dflt) {
-  try { var v = localStorage.getItem(k); return v == null ? dflt : JSON.parse(v); }
-  catch (e) { return dflt; }
-}
-function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
-
-/* ---------- settings ---------- */
-var settings = (function () {
-  var s = read(K_SET, null) || {};
-  return { rate: s.rate > 0 ? s.rate : T.rate };
-})();
-function saveSettings() { write(K_SET, settings); }
+/* The trip's rate. Exposed as `settings` so views keep one name for it. */
+var settings = { rate: T.rate };
 
 /* ---------- normalising the seed ---------- */
 /* data.js rows are terse (t / amt / vnd / cat). Turn each into a full record. */
@@ -50,27 +38,18 @@ function fromSeed(e) {
     src: e.src || '',
     legs: e.legs || null,
     stay: e.stay || null,
-    lines: e.lines || null,
-    seed: true,
-    createdAt: e.date + 'T00:00:00.000Z',
-    updatedAt: e.date + 'T00:00:00.000Z'
+    lines: e.lines || null
   };
 }
 
-/* ---------- records ---------- */
-var items = [];
-function loadAll() {
-  var stored = read(K_EXP, null);
-  if (stored && stored.length != null && read(K_SEED, false)) {
-    items = stored;
-  } else {
-    items = T.expenses.map(fromSeed);
-    write(K_EXP, items);
-    write(K_SEED, true);
-  }
-}
-function persist() { write(K_EXP, items); }
-loadAll();
+var items = T.expenses.map(fromSeed);
+
+/* Earlier versions of this app kept an editable copy in local storage. Nothing
+   reads it now, so clear it rather than leave a stale ledger in the browser. */
+try {
+  ['vt:expenses:v1', 'vt:settings:v1', 'vt:seeded:v1', 'trip-ledger:v1']
+    .forEach(function (k) { localStorage.removeItem(k); });
+} catch (e) {}
 
 /* ---------- currency ---------- */
 function inr(e) { return e.currency === 'VND' ? e.amount / (e.rate || settings.rate) : e.amount; }
@@ -164,33 +143,6 @@ function metrics() {
   };
 }
 
-/* ---------- mutations ---------- */
-function update(id, d) {
-  var e = get(id); if (!e) return null;
-  if (d.description != null) e.description = String(d.description).slice(0, 120);
-  if (d.amount != null) e.amount = num(d.amount);
-  if (d.currency != null) e.currency = d.currency === 'VND' ? 'VND' : 'INR';
-  if (d.rate != null && num(d.rate) > 0) e.rate = num(d.rate);
-  if (d.cat != null && T.cats[d.cat]) e.cat = d.cat;
-  if (d.date != null) e.date = d.date;
-  if (d.time != null) e.time = d.time;
-  if (d.location != null) e.location = String(d.location).slice(0, 120);
-  if (d.notes != null) e.notes = String(d.notes).slice(0, 500);
-  e.updatedAt = now();
-  persist();
-  return e;
-}
-function setSetting(k, v) {
-  if (k === 'rate') { v = num(v); if (!(v > 0)) return false; settings.rate = v; }
-  else return false;
-  saveSettings();
-  return true;
-}
-function reseed() {
-  items = T.expenses.map(fromSeed);
-  persist(); write(K_SEED, true);
-}
-
 /* ---------- CSV ---------- */
 function q(v) {
   v = v == null ? '' : String(v);
@@ -234,7 +186,6 @@ return {
   inr: inr, vnd: vnd,
   fmtINR: fmtINR, fmtVND: fmtVND, fmtOrig: fmtOrig,
   D: D, dLong: dLong, dMed: dMed, dShort: dShort, daysBetween: daysBetween,
-  update: update, setSetting: setSetting, reseed: reseed,
   toCSV: toCSV, categoryCSV: categoryCSV, dateCSV: dateCSV, download: download
 };
 })();

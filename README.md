@@ -19,11 +19,11 @@ its real date. Category charts keep the actual dates.
 | **Itinerary** | The five places visited, on a map of Vietnam with the route drawn between them, plus dates, nights and what was spent at each. |
 | **Transactions** | Full ledger grouped by day, with search, category chips and four sort orders (sort sits inside the search field). |
 | **Analytics** | Category donut and ranking, daily trend, spending patterns per day, currency split, biggest expenses. |
-| **Settings** | Exchange rate, trip facts, CSV export, reload the trip data. |
+| **Settings** | Currency and trip facts, CSV export. Nothing on the site is editable. |
 
-The ledger is the trip as it happened, loaded from `data.js`. There is no way to add, import
-or delete from the UI — the only edit path is correcting an existing expense from its detail
-page, and **Settings → Reload trip data** puts everything back.
+The site is **read-only**. The ledger is a fixed record of the trip, loaded from `data.js`:
+nothing can be added, edited, deleted or imported, and nothing is written to the browser.
+`store.js` has no mutation API at all.
 
 Tap a transaction, category, or bar in any chart to drill in. Transaction detail shows share
 of trip, share of its category, rank, multiple of the average, the conversion that produced
@@ -54,10 +54,9 @@ Amounts are stored in the currency they were paid in, and reported in rupees.
 
 ## Data
 
-`data.js` is the starting ledger. On first load the app imports it into `localStorage` as
-real, editable records; after that local storage is the source of truth, so an expense
-can be corrected. **Settings → Reload trip data** re-imports from `data.js`, replacing
-whatever is in the browser.
+`data.js` is the ledger. It is read straight from the file on every load and normalised by
+`store.js` into full records; there is no storage layer. (Earlier versions kept an editable
+copy in `localStorage`; the current build deletes those stale keys on load.)
 
 A seed row is terse; `store.js` expands it into the full record shape:
 
@@ -84,10 +83,13 @@ already visited.
 
 ## The map
 
-The Vietnam outline in `TRIP.map.outline` is a hand-checked polygon: real longitude/latitude
-points along the China border, the coast, the Mekong delta and the Cambodia/Laos border,
-projected equirectangularly into a 166x350 viewBox. `scripts/map.py` regenerates it if the
-projection or the point list changes. Stop coordinates in `TRIP.stops` come from the same
-projection, so markers land in the right place.
+`vietnam-map.png` is a supplied relief map (399x501). Markers are an SVG overlay sized to the
+image's own pixel grid, so dots and labels keep their shape at any display width.
 
-It is vector, so it stays sharp at any size and takes its colours from the theme.
+Marker positions come from each place's real longitude/latitude, mapped onto the image with a
+two-point linear fit — Vietnam's north tip and the Ca Mau point for latitude, the far west of
+the northern block and the easternmost mainland coast for longitude. `scripts/map.py` holds
+the projection. Ha Long Bay and Sapa carry a small manual nudge so their dots sit on land
+rather than in the gulf or on the artwork's drop shadow.
+
+The image is capped at 330px wide: at 399px across there is no detail to gain by scaling it up.
