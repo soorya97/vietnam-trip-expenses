@@ -24,6 +24,10 @@ no backend. The list stays plain; tap anything to open a data-rich detail page.
 | `data.js` | The ledger itself — edit this to change the seed expenses |
 | `sw.js`, `manifest.json`, `icon.svg` | Installable / offline shell |
 
+`index.html` loads `app.js` and `data.js` with a `?v=N` query. Bump that `N` (and `VER`
+in `sw.js`) whenever you deploy a change, or GitHub Pages' cache will keep serving the old
+file to anyone who has already visited.
+
 ## Editing the data
 
 Everything lives in `data.js`. An expense looks like:
