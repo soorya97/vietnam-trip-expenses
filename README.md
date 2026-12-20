@@ -44,5 +44,4 @@ street addresses out on purpose, since this file is served publicly. Add a categ
 — its `icon` must match a `<g id="i-…">` in `index.html`.
 
 Seed figures were read off the booking PDFs in `VN Docs/` (Flights, Stays, Visa).
-VND amounts are converted at `TRIP.rate` — 277.3 VND to the rupee, the fare-equivalent
-rate printed on the Vietnam Airlines ticket.
+VND amounts are converted at `TRIP.rate` — 283 VND to the rupee.

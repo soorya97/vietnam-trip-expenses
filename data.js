@@ -8,7 +8,7 @@ window.TRIP = {
   name: "Vietnam",
   sub: "Dec 4 – 18, 2026",
   cur: "₹",
-  rate: 277.3,                       // 1 INR = 277.3 VND (Vietnam Airlines fare equivalent)
+  rate: 283,                         // 1 INR = 283 VND
   start: "2026-12-04",
   end: "2026-12-18",
   cats: {
@@ -62,12 +62,12 @@ window.TRIP = {
     // ---- Visa ---------------------------------------------------------
     { id:"v-s", t:"Vietnam e-Visa", s:"Soorya · single entry, tourist",
       vnd:663046, date:"2026-11-13", cat:"visa", src:"Visa/Payments/Soorya - BienLai.pdf",
-      lines:[["e-Visa application fee — VND 638,250",2302],["Payment service fee — VND 24,796",89]],
+      lines:[["e-Visa application fee — VND 638,250",2255.30],["Payment service fee — VND 24,796",87.62]],
       note:"Valid 05 Dec 2026 → 18 Dec 2026." },
 
     { id:"v-p", t:"Vietnam e-Visa", s:"Pramila · single entry, tourist",
       vnd:663046, date:"2026-11-15", cat:"visa", src:"Visa/Payments/Pramila - BienLai.pdf",
-      lines:[["e-Visa application fee — VND 638,250",2302],["Payment service fee — VND 24,796",89]] },
+      lines:[["e-Visa application fee — VND 638,250",2255.30],["Payment service fee — VND 24,796",87.62]] },
 
     // ---- Stays --------------------------------------------------------
     { id:"s-hcmc", t:"Ho Chi Minh City", s:"Light-Filled Balcony Studio · Central D1",
