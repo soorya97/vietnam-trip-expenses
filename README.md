@@ -10,7 +10,7 @@ records, and every figure is clickable.
 
 | | |
 |---|---|
-| **Overview** | Total spend, daily average, transaction count, six key-figure tiles (largest expense, heaviest day, dong vs rupee split), top categories, a daily bar chart and recent transactions. |
+| **Overview** | Deliberately spare: total spend, daily average, transaction count, and the daily bar chart. Tap a bar for that day's breakdown. The detail lives in the other three tabs. |
 | **Transactions** | Full ledger grouped by day, with search, category chips and four sort orders (sort sits inside the search field). |
 | **Analytics** | Category donut and ranking, daily trend, spending patterns per day, currency split, biggest expenses. |
 | **Settings** | Exchange rate, trip facts, CSV export, reload the trip data. |

@@ -115,44 +115,12 @@ function vOverview() {
     + '<div><small>Transactions</small><b class="num">' + m.count + '</b><em>across ' + m.activeDays + ' days</em></div>'
     + '</div></section>';
 
-  /* metric tiles */
-  h += '<section><div class="sec-h"><h3>Key figures</h3>'
-    + '<button class="link" data-go="#/analytics">Analytics</button></div><div class="tiles">'
-    + tile('wallet', 'Total expenses', money(tot), m.count + ' transactions', '#/tx')
-    + tile('cal', 'Average daily spend', money(m.perDay), 'over ' + m.tripDays + ' days', '#/analytics')
-    + (m.peakDay ? tile('flame', 'Highest spending day', money(m.peakDay.inr),
-        S.dMed(m.peakDay.date) + ' · ' + m.peakDay.n + ' tx', '#/d/' + m.peakDay.date) : '')
-    + (m.largest ? tile('trend', 'Largest expense', money(S.inr(m.largest)),
-        m.largest.description + ' · ' + S.cat(m.largest.cat).label, '#/e/' + m.largest.id) : '')
-    + tile('swap', 'Paid in dong', money(m.paidVND), pct(m.paidVND, tot).toFixed(0) + '% of spend', '#/analytics')
-    + tile('swap', 'Paid in rupees', money(m.paidINR), pct(m.paidINR, tot).toFixed(0) + '% of spend', '#/analytics')
-    + '</div></section>';
-
-  /* categories */
-  h += '<section class="card card-p"><div class="sec-h"><h3>Spending by category</h3>'
-    + '<button class="link" data-go="#/analytics">All ' + m.cats.length + '</button></div>'
-    + catBars(m.cats, tot, 5) + '</section>';
-
   /* daily */
-  h += '<section class="card card-p"><div class="sec-h"><h3>Daily spending</h3>'
-    + '<span class="mut sm">tap a bar</span></div>'
+  h += '<section class="card card-p"><div class="sec-h"><h3>Daily spending</h3></div>'
     + trendChart(m.days, true) + '</section>';
-
-  /* recent */
-  var recent = S.sorted(S.all()).slice(0, 6);
-  h += '<section class="card card-p"><div class="sec-h"><h3>Recent transactions</h3>'
-    + '<button class="link" data-go="#/tx">See all</button></div>'
-    + '<div class="txs">' + recent.map(function (e) { return txRow(e, { showDate: true }); }).join('') + '</div>'
-    + '</section>';
 
   return h + '</div>';
 }
-function tile(icon, label, big, sub, href) {
-  return '<button class="tile" data-go="' + href + '">'
-    + '<span class="th">' + ico(icon) + esc(label) + '</span>'
-    + '<b class="num">' + big + '</b><small>' + esc(sub) + '</small></button>';
-}
-
 /* ---------- 2. Transactions ---------- */
 var F = { q: '', cat: 'all', sort: 'new' };
 
@@ -228,8 +196,8 @@ function vAnalytics() {
     + '<div class="mid"><b class="num">' + money(tot) + '</b><small>' + m.count + ' transactions</small></div></div>'
     + catBars(m.cats, tot) + '</section>';
 
-  h += '<section class="card card-p"><div class="sec-h"><h3>Daily spending</h3>'
-    + '<span class="mut sm">tap a bar</span></div>' + trendChart(m.days, true)
+  h += '<section class="card card-p"><div class="sec-h"><h3>Daily spending</h3></div>'
+    + trendChart(m.days, true)
     + '<p class="note" style="margin-top:14px">'
     + (m.peakDay ? '<b>' + S.dMed(m.peakDay.date) + '</b> was the heaviest day at ' + S.fmtINR(m.peakDay.inr)
         + '. ' : '') + 'Average ' + S.fmtINR(m.perDay) + ' a day across ' + m.tripDays + ' trip days.</p>'
